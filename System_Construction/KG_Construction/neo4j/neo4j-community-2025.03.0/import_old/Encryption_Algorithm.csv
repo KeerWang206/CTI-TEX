@@ -1,0 +1,40 @@
+id,entity_name
+1,ChaCha20
+2,ECIES
+3,AES-256
+4,LibTomCrypt
+5,Cipher Block Chaining (CBC)
+6,PAIDMEMES
+7,RSA-4096
+8,Rust
+9,AES
+10,AES-256-CTR
+11,4096-bit RSA key
+12,AES-CTR
+13,Cha-cha20
+14,Curve25519
+15,AES-128
+16,hc-128
+17,RSA-512
+18,RC4
+19,BitLocker
+20,SOSEMANUK
+21,ECDH
+22,curve25519/salsa20
+23,Salsa20
+24,ChaCha
+25,Rijndael-256
+26,OpenPGP
+27,XOR
+28,Namecoin
+29,DES
+30,Rijndael
+31,TripleDes
+32,Elliptic Curve Diffie-Hellman
+33,Elliptic Curve Cryptography
+34,Pa
+35,Pb
+36,RSA-1024
+37,Xtea
+38,custom algorithm
+39,BASE64

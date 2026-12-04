@@ -1,0 +1,41 @@
+id,entity_name
+1,PII
+2,credentials
+3,victim's information
+4,PHI
+5,Victim data
+6,Technical Documents
+7,private decryption key
+8,public key
+9,symmetric encryption/decryption key
+10,Financial Data
+11,HR data
+12,Intellectual Property
+13,Customer Information
+14,Personal data
+15,Personally Identifiable Information
+16,healthcare insurance and payment data
+17,shadow copies
+18,Sensitive company data files
+19,670 gigabytes
+20,NFT
+21,DEFI
+22,DEX
+23,180GB of sensitive data
+24,P@ssw0rd
+25,agent$
+26,Volume Shadow copies
+27,email addresses
+28,first names
+29,phone numbers
+30,credit card information
+31,social security number
+32,employee tax and financial records
+33,10 gigabytes of data
+34,stolen data
+35,machine names
+36,patient records
+37,payment systems
+38,practice management software
+39,Ransomware
+40,AffilID

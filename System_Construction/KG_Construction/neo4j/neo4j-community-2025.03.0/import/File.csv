@@ -1,0 +1,823 @@
+id,entity_name
+1,rh10j0n.exe
+2,ldx39iy.exe
+3,rh111.exe
+4,ldx111.exe
+5,support
+6,WmiPrvSV
+7,fake user accounts
+8,administrators group
+9,MRCv120.exe
+10,sftp-server.exe
+11,7za.exe
+12,pscp.exe
+13,sc
+14,tasklist
+15,quser
+16,ipconfig
+17,net
+18,nltest
+19,reg
+20,icacls.exe
+21,ssh
+22,syslog.txt
+23,LNK file
+24,Pay Adjustment.zip
+25,stage1.ps1
+26,cwiper.exe
+27,lootsubmit.ps1
+28,trackerjacker.ps1
+29,qrcode.png
+30,iQVW64.sys
+31,dbgLog.sys
+32,readme.txt
+33,zam64.sys
+34,Decryption Instructions.txt
+35,go2.exe
+36,go.exe
+37,go3.exe
+38,av-1m.exe
+39,bb.exe
+40,crazyhunter.sys
+41,file.exe
+42,gaze.exe
+43,openrdp.bat
+44,pu.exe
+45,winhttp.dll
+46,libssl-3-x64.dll
+47,vcruntime140.dll
+48,settingsbackup.dat
+49,wscapi.dll
+50,upd_2327991.exe
+51,ChromeSetup.exe
+52,fahhs.lnk
+53,cht.exe
+54,klg.dll
+55,chrgetpdsi.txt
+56,conhost.txt
+57,conhost.exe
+58,!__README__!.txt
+59,akiranew.txt
+60,.akira
+61,akira_readme.txt
+62,text.txt
+63,232.bat
+64,tdsskiller.bat
+65,killdeff.bat
+66,LogDel.bat
+67,Ransomware executable
+68,Windows.exe
+69,netscaler.1
+70,netscaler.php
+71,ctxHeaderLogon.php
+72,/netscaler/logon/LogonPoint/uiareas/ui_style.php
+73,/netscaler/logon/sanpdebug.php
+74,version.dll
+75,contig.exe
+76,dllhost.ext
+77,LD
+78,temp.log
+79,Microsoft Windows Shortcut File (LNK)
+80,HTML Application (HTA)
+81,RAR file
+82,VM disk file
+83,TargetInfo.txt
+84,w.exe
+85,Win.exe
+86,AnyDesk.exe
+87,Gcapi.dll
+88,Sysmon.exe
+89,Config.yml
+90,Rclone.exe
+91,Winscp.rnd
+92,WinSCP-6.1.2-Setup.exe
+93,VeeamHax.exe
+94,Veeam-Get-Creds.ps1
+95,PowershellKerberos TicketDumper
+96,sshd.exe
+97,ipscan-3.9.1-setup.exe
+98,Stage1.exe
+99,Stage2.exe
+100,pay.txt
+101,Finish.exe
+102,Exclude.exe
+103,Stage3.exe
+104,SD.bat
+105,Ahpdate.exe
+106,1saas.exe
+107,cmd.exe
+108,bcdedit[.]exe
+109,Martini.exe
+110,Martini.sys
+111,viragt64.sys
+112,smartscreen_protected.exe
+113,clear.bat
+114,CBhwKBgQD.README.txt
+115,wevutil.exe
+116,file.txt
+117,363.sys
+118,LMtool.exe
+119,Info.exe
+120,him
+121,first.exe
+122,ibmModule.dll
+123,ConnectivityDiagnos.exe
+124,7O3cCX9YcHMV2.exe
+125,WPEHOSTSVC64.exe
+126,deployService.exe
+127,socks32.exe
+128,RECOVER-(seven-digit extension) FILES.txt
+129,ReadMe[.]txt
+130,adobelib.dll
+131,Mag.dll
+132,UpdateAdobeTask
+133,info.hta
+134,S_0.bat
+135,1.ps1
+136,S_1.bat
+137,S_2.bat
+138,Sock5.sh
+139,PsExec64.exe
+140,PsExec.exe
+141,PsGetsid64.exe
+142,PsGetsid.exe
+143,PsInfo64.exe
+144,PsInfo.exe
+145,PsLoggedon64.exe
+146,PsLoggedon.exe
+147,PsService64.exe
+148,PsService.exe
+149,Eula.txt
+150,psfile64.exe
+151,psfile.exe
+152,pskill64.exe
+153,pskill.exe
+154,pslist64.exe
+155,pslist.exe
+156,psloglist.exe
+157,pspasswd64.exe
+158,pspasswd.exe
+159,psping64.exe
+160,psping.exe
+161,psshutdown64.exe
+162,psshutdown.exe
+163,pssuspend64.exe
+164,PSTools.zip
+165,Pstools.chm
+166,psversion.txt
+167,tmp.37
+168,read-me3.txt
+169,bapo.sh
+170,sc.exe
+171,safe.exe
+172,HOW TO RESTORE YOUR FILES.TXT
+173,.pdf
+174,.jpg
+175,.exe
+176,LNK
+177,TripAdvisor Complaint-Possible Suspension.exe
+178,C:\Users\<username>\AppData\Roaming\KYMRCRHEVFUJGZHWNKKD\YUUUBCFJVYCNCBMABZLBL
+179,C:\Users\<username>\AppData\Local\Temp\70685a9e
+180,rgb9rast.exe
+181,Additional information about the reservation.exe
+182,doctor's opinion.exe
+183,Doctor's recommendations.exe
+184,Additional informatoin about the reservation.exe
+185,TripAdvisor Complaint - Possible Suspension.exe
+186,Additional information about the reservation.jpg.exe
+187,Additional information about the reservation.pdf.exe
+188,cleaning products recommendations.pdf.exe
+189,doctor's opinion.pdf.exe
+190,doctor's opinion.pdf.exe.exe
+191,Doctor's recommendations.pdf.exe
+192,requests.pdf.exe
+193,C:\Users\[user]\AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\AHYEW8U2\TripAdvisor-Complaint-Lcn5en.PDF.htm
+194,C:\Users\ [user] \AppData\Local\Temp\gigiduru.PDF.htm
+195,C:\Users\ [user] \AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\MNV4PEH3\TripAdvisor-Complaint-9dyl66.PDF.htm
+196,C:\Users\ [user] \AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\J53L41BP\TripAdvisor-Complaint-1uy8dx.PDF.htm
+197,g.ps1
+198,CriticalBreachDetected.pdf
+199,bg.jpg
+200,file1.bat
+201,file2.bat
+202,ip.txt
+203,ip1.txt
+204,gp.bat
+205,Adm01
+206,Adm02
+207,AdminBac
+208,Adm04
+209,Adm066
+210,WDAGUtilityAccount
+211,1de.bat
+212,2.bat
+213,TotalExec.ps1
+214,Microsoft Update
+215,Windows Update
+216,Windows Update 1
+217,Windows Update 2
+218,Windows Sensor qe
+219,Windows Sensor qe 1
+220,tmp
+221,exe
+222,%AppData%\Roaming\svchost.exe
+223,Microsoft Office documents
+224,dwm.exe
+225,sysinfo.exe
+226,PoCs
+227,Metasploit modules
+228,.Clop
+229,.CIIp
+230,.C_L_O_P
+231,8bikfjjD4JpkkAqrz
+232,1.exe
+233,archive.exe
+234,Xarch.exe
+235,teleratserver.exe
+236,BXIuSsB.exe
+237,runyes.Crypter.bat
+238,azz1.exe
+239,Server.exe
+240,directx.sys
+241,ID
+242,Document_16654[.]exe
+243,Document_may_24_16654[.]exe
+244,C:\Intel\RuntimeBroker[.]exe
+245,nt.exe
+246,how_to_decrypt.txt
+247,MOVEit Transfer
+248,GoAnywhere MFT
+249,human2.aspx
+250,ktgn.sys
+251,tjr.exe
+252,C:\Users\attack\Desktop\Ransomware.Multi.Babuk.c\windows\x64\Release\e.pdb
+253,.GAGUP
+254,dllhost32.exe
+255,hpupdate.exe
+256,C:\Windows\MEMORY.DMP
+257,C:\ProgramData\Update.bat
+258,fn.txt
+259,readme-asldkas.txt
+260,.docx
+261,E:\ITS.log
+262,C:\[Redacted]\Aps.log
+263,7qzxid-README.txt
+264,qiSgqu-README.txt
+265,*.7qzxid
+266,*.qiSgqu
+267,w3wp.exe
+268,config.ini
+269,Share.exe
+270,Ehorus_display.exe
+271,Ehorus_launcher.exe
+272,Readme.BlackSuit.txt
+273,b34v2.dll
+274,34.dll
+275,ll.exe
+276,Un_A.exe
+277,Un_B.erxe
+278,xpopup.rar
+279,xpopup.exe
+280,x-PopUp.exe
+281,configuration files
+282,vmdk
+283,vmx
+284,vmxf
+285,vmsd
+286,vmsn
+287,vswp
+288,vmss
+289,nvram
+290,vmem
+291,Everything32.dll
+292,Everything64.dll
+293,session.tmp
+294,bestplacetolive.exe
+295,smile.exe
+296,w1.ps1
+297,svchost.exe
+298,$RY0DNVE.exe
+299,MmXReVIxLV
+300,AgendaPass
+301,Microsoft Outlook .pst files
+302,ultrasound images
+303,medical documents
+304,ApcHelper.sys
+305,netping.dll
+306,shar.bat
+307,Psexesvc.exe
+308,1.bat
+309,216155s.dll
+310,23246s.bat
+311,23246s.dll
+312,23246st.dll
+313,259238e.exe
+314,31-100.bat
+315,3184.bat
+316,3184.dll
+317,45.dll
+318,4ca736d.exe
+319,62e2e37.exe
+320,64s.dll
+321,7z.sfx
+322,7zCon.sfx
+323,7-zip.chm
+324,82.ps1
+325,9479.bat
+326,9479p.bat
+327,9479p.ps1
+328,a.exe
+329,a220.bat
+330,a220.dll
+331,a82.exe
+332,a91.exe
+333,a99.exe
+334,aa.exe
+335,aa2.exe
+336,add2.exe
+337,advapi32.dll
+338,agent.13.ps1
+339,agent.bat
+340,agent.dll
+341,agent13.bat
+342,agent13.ps1
+343,agent64.bin
+344,agsyst121.bat
+345,agsyst121.dll
+346,all.bat
+347,all.dll
+348,anet.exe
+349,App.exe
+350,appnetwork.exe
+351,AppVClient.man
+352,aswSP_arPot2
+353,aus.exe
+354,av.bat
+355,c2.ps1
+356,cdzehhlzcwvzcmcr.aspx
+357,check.exe
+358,checkk.exe
+359,checkk.txt
+360,client32.exe
+361,comctl32 .dll
+362,comp2.ps1
+363,comps2.ps1
+364,cqyrrxzhumiklndm.aspx
+365,defendercontrol.exe
+366,ff.exe
+367,File __agsyst121.dll
+368,File __aswArPot.sys
+369,File __s9239.dll
+370,File_agsyst121.dll
+371,File_aswArPot.sys
+372,File_s9239.dll
+373,ga.exe
+374,gdi32 .dll
+375,geumspbgvvytqrih.aspx
+376,IObit UNLOCKER.exe
+377,kavsa32.exe
+378,kavsyst32.exe
+379,kernel32.dll
+380,komar.bat
+381,komar.dll
+382,komar121.bat
+383,komar121.dll
+384,komar2.ps1
+385,komar64.dll
+386,mfcappk32.exe
+387,newpass.ps1
+388,npalll.exe
+389,ole32.dll
+390,oleaut32.dll
+391,open.bat
+392,open.exe
+393,pass.ps1
+394,pdfdecrypt.exe
+395,powerview.ps1
+396,prt3389.bat
+397,ra.ps1
+398,rg1.exe
+399,Rg2.exe
+400,rundll32
+401,s64174.bat
+402,s64174.dll
+403,s9239.bat
+404,s9239.dll
+405,shell32.dll
+406,stel.exe
+407,syskav64.exe
+408,"sysra64,exe"
+409,systav332.bat
+410,TC-9.22a.2019.3.exe
+411,TeamViewer.exe
+412,testDLL.dll
+413,tug4rigd.dll
+414,UpdateNotificationPipeline.002.etl
+415,user32.dll
+416,v1.bat
+417,v2.bat
+418,v3.bat
+419,veeamp.exe
+420,vlhqbgvudfnirmzx.aspx
+421,wininet.dll
+422,wlog.exe
+423,wpeqawzp.sys
+424,y3lcx345.dll
+425,zero.exe
+426,lbb_pass.exe
+427,sophoscentralremoval-master.zip
+428,sophos-removal-tool-master.zip
+429,*.key
+430,hive.bat
+431,shadow.bat
+432,Windows_x64_encrypt.dll
+433,Windows_x64_encrypt.exe
+434,Windows_x32_encrypt.dll
+435,Windows_x32_encrypt.exe
+436,Linux_encrypt
+437,Esxi_encrypt
+438,Fax
+439,suhelperd
+440,SUHelper
+441,install.bat
+442,rclone-v1.59.2-windows-amd64\git-log.txt
+443,rclone-v1.59.2-windows-amd64\rclone.1
+444,rclone-v1.59.2-windows-amd64\rclone.exe
+445,rclone-v1.59.2-windows-amd64\README.html
+446,rclone-v1.59.2-windows-amd64\README.txt
+447,Wininet[.]xml
+448,Wininet’[.]xml
+449,WinLogon[.]xml
+450,Wininet[.]bat
+451,Winlogon[.]bat
+452,CacheTask[.]bat
+453,Task_update[.]exe
+454,Task[.]exe
+455,dllhost[.]exe
+456,svchost[.]exe
+457,user[.]exe
+458,setup[.]bat
+459,Ssasl[.]pmd
+460,Ssasl[.]zip
+461,netscanold[.]exe
+462,scan[.]csv
+463,lsass[.]dmp
+464,lsass[.]zip
+465,64-bit Windows PE
+466,pwndll.dll
+467,.dll
+468,Rust LoL Accounts Checker.exe
+469,Lol Checker x64.exe
+470,Runtime64.exe
+471,RESTORE-MY-FILES.txt
+472,.ico
+473,{04830965-76E6-6A9A-8EE1-6AF7499C1D08}.exe
+474,HLJkNskOq
+475,19MqZqZ0s
+476,AAAAA
+477,BBBBB
+478,ZZZZZ
+479,2.txt
+480,vallo.bat
+481,hava.info
+482,foo.txt
+483,spider.dll
+484,svhost.exe
+485,svhostt.exe
+486,.1btc
+487,.matlock20
+488,.marlock02
+489,.bec
+490,.mylock
+491,.jpz.nz
+492,.marlock11
+493,.cn
+494,.NET1
+495,.key1
+496,.fileslocked
+497,.datalock
+498,.NZ
+499,.lock
+500,.lockfilesUS
+501,.deadfilesgr
+502,.tyco
+503,.lockdata7
+504,.rs
+505,.faratak
+506,.uslockhh
+507,.lockfiles
+508,.fileslock
+509,.zoomzoom
+510,.perfection
+511,.marlock13
+512,n.exe
+513,.marlock08
+514,.marlock25
+515,nt_lock20
+516,.READINSTRUCTION
+517,.marlock6
+518,.marlock01
+519,.ReadInstructions
+520,how_to_recover_data.html.marlock01
+521,instructions.html
+522,READINSTRUCTION.html
+523,!!!HOW_TO_DECRYPT!!!
+524,How_to_recovery.txt
+525,readinstructions.html
+526,readme_to_recover_files
+527,recovery_instructions.html
+528,HOW_TO_RECOVER_DATA.html
+529,recovery_instruction.html
+530,wmiprvse.exe
+531,RuntimeBrokerService.exe
+532,watcher.exe
+533,vmware_kb.exe
+534,IIS Temporary Compressed Files.zip
+535,scanner.exe
+536,svcPrvinit.exe
+537,MySQL
+538,MySQL80
+539,SQLSERVERAGENT
+540,MSSQLSERVER
+541,SQLWriter
+542,SQLTELEMETRY
+543,MSDTC
+544,SQLBrowser
+545,sqlagent.exe
+546,sqlservr.exe
+547,sqlwriter.exe
+548,sqlceip.exe
+549,msdtc.exe
+550,sqlbrowser.exe
+551,vmcompute
+552,vmms
+553,vmwp.exe
+554,vmsp.exe
+555,outlook.exe
+556,MSExchangeUMCR
+557,MSExchangeUM
+558,MSExchangeTransportLogSearch
+559,MSExchangeTransport
+560,MSExchangeThrottling
+561,MSExchangeSubmission
+562,MSExchangeServiceHost
+563,MSExchangeRPC
+564,MSExchangeRepl
+565,MSExchangePOP3BE
+566,MSExchangePop3
+567,MSExchangeNotificationsBroker
+568,MSExchangeMailboxReplication
+569,MSExchangeMailboxAssistants
+570,MSExchangeIS
+571,MSExchangeIMAP4BE
+572,MSExchangeImap4
+573,MSExchangeHMRecovery
+574,MSExchangeHM
+575,MSExchangeFrontEndTransport
+576,MSExchangeFastSearch
+577,MSExchangeEdgeSync
+578,MSExchangeDiagnostics
+579,MSExchangeDelivery
+580,MSExchangeDagMgmt
+581,MSExchangeCompliance
+582,MSExchangeAntispamUpdate
+583,Microsoft.Exchange.Store.Worker.exe
+584,cmd
+585,YourCyanide.cmd
+586,YourCyanide.exe
+587,black.bat
+588,YcynNote.txt
+589,other.txt
+590,ForMe.txt
+591,MyTokens.txt
+592,userdata.txt
+593,mail.vbs
+594,loveletter.vbs
+595,EDUS
+596,National Prescriptions System
+597,.log
+598,.vmdk
+599,.vmem
+600,.vswp
+601,.vmsn
+602,.Cheers
+603,RANDOMNAME_n.EXE
+604,complex.exe
+605,BlackByteRestore.txt
+606,test.jsp
+607,keytool.exe
+608,mshta.exe
+609,HTA file
+610,subshell.aspx
+611,ASPX
+612,libeay32.dll
+613,spread.bat
+614,123.bat
+615,SysVol Share
+616,Ransom.Win32.BLACKCAT.B.note
+617,apply.ps1
+618,defender.vbs
+619,def.vbs
+620,pdf.dll
+621,COPY.bat
+622,EXE.bat
+623,snxhk.dll
+624,Passwords.txt
+625,DismCore.dll
+626,newadmin
+627,Microsoft Excel document
+628,elie
+629,MicrosoftOutLookUpdater[.]exe
+630,MicrosoftOutlookUpdater.bat
+631,MicrosoftOutlookUpdater.xml
+632,GoogleChangeManagement.xml
+633,Connector3.exe
+634,Audio.exe
+635,frpc.exe
+636,Frps.exe
+637,ADMIN$
+638,C$
+639,SYSVOL
+640,NETLOGON
+641,ESXi
+642,mfeann.exe
+643,mfc.ini
+644,howtorun.bat
+645,logs.bat
+646,autoupdate.exe
+647,autologin.exe
+648,autologin.sys
+649,drv64.dll
+650,FuckGPO.exe
+651,2.exe
+652,.ATOMSILO
+653,password.properties
+654,cfa.css
+655,cfiut.cfm
+656,msp.exe
+657,C:\ProgramData
+658,RED.7z
+659,rutserv.exe
+660,p.exe
+661,ChackLogsPL.aspx
+662,ckPassPL.aspx
+663,hackIdIO.aspx
+664,0xfff.py
+665,decrypt_file.TxT
+666,ASPX files
+667,Menus.aspx
+668,312-s-fourth-st.html
+669,RECOVER-FILES.txt
+670,C:\perflogs
+671,.Nibiru
+672,Google Chrome updates
+673,ZIP archive
+674,malicious JavaScript file
+675,wscript.exe
+676,PowerShell scripts
+677,PSExec
+678,wmic.exe
+679,Procdump
+680,MassMimikatz
+681,msbuild.exe
+682,wevtutil.exe
+683,Get-TimedScreenshot
+684,Symantec Endpoint Protection
+685,Windows Defender
+686,Cisco AMP for Endpoints
+687,.NET runtime compilation
+688,Install.sh
+689,.pg.sh
+690,.post_MI
+691,.a.PGSQL
+692,patch.sh
+693,s
+694,patch32
+695,patch64
+696,hotfix
+697,122 MB installer
+698,282 MB virtual image
+699,49 kB ransomware executable
+700,micro.vdi
+701,MicroXP v0.82
+702,va.exe
+703,vrun.exe
+704,vrun.bat
+705,C:\Program Files (x86)\VirtualAppliances
+706,C:\Program Files (x86)\VirtualAppliances\install.bat
+707,C:\vrun.exe
+708,VirtualBox configuration file
+709,Shared Folders
+710,micro.xml
+711,Sun xVM VirtualBox version 3.0.4
+712,VBoxC.dll
+713,VBoxRT.dll
+714,VboxDrv.sys
+715,PE32
+716,.encrypted
+717,HOW_TO_RECOVER_DATA
+718,ID201NLD0012192016.DOC
+719,*.LOCKED
+720,README_LOCKED.txt
+721,README-NOW.txt
+722,Dynamics GP
+723,fastleafdecay.exe
+724,Word document
+725,ZIP file
+726,bam.exe
+727,kukul.exe
+728,c.exe
+729,viserion_
+730,rhaegal
+731,drogon
+732,ewiwobiz
+733,avp.exe
+734,kernel32!AllocConsole
+735,mssecsvc.exe
+736,tasksche.exe
+737,mssecsvc2.0
+738,tor.exe
+739,taskdl.exe
+740,taskse.exe
+741,@wanadecryptor@.exe
+742,nm.pdf
+743,20170511042179.pdf
+744,71344395.doc.zip
+745,71344395.doc.jse
+746,doc_details.js
+747,MS Word document
+748,PE32 executable
+749,Receipt XXX-XXX.zip
+750,Receipt XXXXX-XXXXXX.hta
+751,saved_letter_XXXXXXXXX.zip
+752,saved letter XXXXXX.js
+753,.doc.wsf
+754,_WHAT_is.html
+755,LockyDump.10122016.exe
+756,mnstr.exe
+757,BitcoinBlackmailer.exe
+758,t4.exe
+759,t5.exe
+760,anonpop.exe
+761,winstrsp.exe
+762,winopen.exe
+763,swift [XXX|XXXX].js
+764,zepto_hash_IOCs.txt
+765,.vault
+766,vssadmin.exe
+767,explorer.exe
+768,ycizilys.exe
+769,CHM
+770,RAR
+771,%appdata%
+772,%startup%
+773,xls
+774,wpd
+775,wb2
+776,txt
+777,tex
+778,swf
+779,sql
+780,rtf
+781,RAW
+782,ppt
+783,png
+784,pem
+785,pdf
+786,pdb
+787,PAS
+788,odt
+789,obj
+790,msg
+791,mpg
+792,mp3
+793,lua
+794,key
+795,jpg
+796,hpp
+797,gif
+798,eps
+799,DTD
+800,doc
+801,der
+802,crt
+803,cpp
+804,cer
+805,bmp
+806,bay
+807,avi
+808,ava
+809,ass
+810,asp
+811,js
+812,py
+813,pl
+814,db
+815,c
+816,h
+817,ps
+818,cs
+819,m
+820,rm
+821,Win10Installer.zip
+822,Win10Installer.exe

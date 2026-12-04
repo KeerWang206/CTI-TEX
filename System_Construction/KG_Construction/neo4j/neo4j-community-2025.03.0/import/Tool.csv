@@ -1,0 +1,566 @@
+id,entity_name
+1,Windows OpenSSH package
+2,SSH file transfer utilities
+3,remote management tools
+4,reverse shells
+5,Windows service
+6,credential theft tools
+7,raw socket connections
+8,Magnet RAM Capture
+9,eHorus
+10,RMS
+11,AnyDesk
+12,OpenSSH
+13,7zip
+14,WinSCP
+15,curl
+16,Putty
+17,ApacheBench
+18,PowerShell script
+19,ktool.exe
+20,PyInstaller executable files
+21,PowerShell-based backdoor
+22,ClickFix
+23,Remote Desktop Protocol
+24,LogMeIn
+25,Azure Storage Explorer
+26,AZCopy
+27,Prince Ransomware Builder
+28,ZammoCide
+29,SharpGPOAbuse
+30,Go programming language
+31,Trend Micro AV
+32,Microsoft Defender
+33,Avira
+34,Python libraries
+35,fake Zoom installer
+36,GitHub
+37,PostgreSQL
+38,Advanced IP Scanner
+39,SoftPerfect Network Scanner
+40,Mimikatz
+41,Rclone
+42,Sysinternals PsExec
+43,PDQ Deploy
+44,BigFix
+45,Ligolo
+46,Cloudflared
+47,Atera
+48,ConnectWise
+49,N-able
+50,PDQ Inventory
+51,SimpleHelp
+52,Splashtop
+53,certutil
+54,Cobalt Strike
+55,PowerShell
+56,SharpZeroLogon
+57,SharpGPPPass
+58,BadPotato
+59,GodPotato
+60,SharpShares
+61,Ladon 911
+62,SharpNBTScan
+63,Web Shell
+64,AWS's server-side encryption options
+65,customer-provided keys (SSE-C)
+66,Rust
+67,Remote Access Tool (RAT)
+68,PowerShell scripts
+69,credential stealer
+70,keylogger
+71,Microsoft Teams
+72,remote access tools
+73,Amazon S3
+74,CloudFront
+75,Vision One
+76,checker
+77,Invoke-TheHash
+78,Invoke-SMBClient.ps1
+79,Invoke-SMBEnum.ps1
+80,Invoke-SMBExec.ps1
+81,Invoke-WMIExec.ps1
+82,PTH
+83,MIMIK
+84,Microsoft Entra ID
+85,EDRKillShifter
+86,TDSSKiller
+87,Acunetix
+88,Amass
+89,Droopescan
+90,JoomScan
+91,MASSCAN
+92,Netcat
+93,Nmap
+94,Shodan
+95,VirusTotal
+96,WPScan
+97,Adminer
+98,Impacket
+99,ldapdomaindump
+100,Iodine
+101,dnscat
+102,ProxyChains
+103,BloodHound
+104,CrackMapExec
+105,LinPEAS
+106,GOST
+107,AngryIPScanner
+108,Windows Management Instrumentation
+109,PsExec
+110,Metasploit
+111,Amazon AWS S3 buckets/tools
+112,BITSAdmin
+113,Sliver
+114,SMBExec
+115,Kerberoast
+116,Meshcentral
+117,ligolo/ligolo-ng
+118,NGROK
+119,Catbox
+120,Google Chrome
+121,VPN portal
+122,IPScanner.ps1
+123,logon.bat
+124,run.bat
+125,Powershell.01
+126,new EDR antivirus tool
+127,AuKill
+128,AvNeutralizer
+129,Terminator
+130,Angry IP Scanner
+131,Juggernaut
+132,3Proxy
+133,AdFind
+134,AsyncRAT
+135,DeimosC2
+136,PLINK
+137,ProcDump
+138,SOCKS5
+139,Stunnel
+140,Web Shell by Orb
+141,WinRAR
+142,RDP Wrapper
+143,NetScan
+144,Coroxy backdoor
+145,custom shell script
+146,Microsoft Quick Assist
+147,SoftPerfect
+148,ScreenConnect
+149,vssadmin.exe
+150,VPN
+151,MFA
+152,RMM
+153,SecureShell
+154,Martini.sys
+155,YDark
+156,Spyboy’s Terminator
+157,AVs
+158,EDRs
+159,Group Policy Object (GPO)
+160,Smokeloader
+161,Universal Virus Sniffer
+162,Process Hacker
+163,PowerTool
+164,Mega.io
+165,NirSoft
+166,Remote Desktop Passview
+167,Sharphound
+168,Mshta
+169,Twitter/X
+170,LockBit build
+171,LockBit tattoos
+172,Tox
+173,XSS forum
+174,Exploit forum
+175,PHP
+176,Themida
+177,CryptoPP
+178,Mega sync
+179,Brute Ratel C4
+180,Evilginx2
+181,Mega.nz
+182,Dropbox
+183,POORTRY
+184,STONESTOP
+185,TOR
+186,Grixba
+187,GMER
+188,IOBit
+189,WinPEAS
+190,Microsoft Nltest
+191,Nekto / PriviCMD
+192,123.ps1
+193,rundll32
+194,Automim
+195,IObit File Unlocker
+196,Nirsoft Password Recovery Toolkit
+197,Network Scanner
+198,RDP
+199,Fleetdeck.io
+200,Level.io
+201,Pulseway
+202,Tactical.RMM
+203,Tailscale
+204,Teamviewer
+205,cmd.exe
+206,PowerShell.exe
+207,PsExec.exe
+208,mstsc.exe
+209,PuTTY.exe
+210,PortStarter
+211,secretsdump
+212,ntdsutil.exe
+213,wevtutil.exe
+214,PowerView
+215,Splashtop Streamer
+216,Tactical RMM
+217,Atera Agent
+218,Nltest
+219,Chisel
+220,Lazagne
+221,FileZilla
+222,Notepad++
+223,RDP Scanner
+224,Custom webshells
+225,Adobe Reader
+226,Mozilla Thunderbird
+227,Discord
+228,S0154
+229,Telegram
+230,Google Drive
+231,EV code signing certificates
+232,EV certificate
+233,X.509 certificates
+234,Excel-DNA
+235,Advanced Port Scanner
+236,WizTree
+237,Citrix Enterprise Browser
+238,DWservice
+239,ManageEngine
+240,PuTTYlink
+241,Batch file
+242,GitHub repository
+243,OneDrive loader
+244,MOVEit
+245,GoAnywhere
+246,PaperCut
+247,Cobalt Strike Beacon
+248,SMB
+249,megasync
+250,Windows Secure Copy
+251,Remote Access Software
+252,Ingress Tool Transfer
+253,FlawedGrace
+254,Teleport
+255,CLR shell
+256,StealBit
+257,7-zip
+258,Advanced Internet Protocol (IP) Scanner
+259,AdvancedRun
+260,Atera Remote Monitoring & Management (RMM)
+261,Backstab
+262,Bat Armor
+263,Chocolatey
+264,Defender Control
+265,ExtPassword
+266,FreeFileSync
+267,LostMyPassword
+268,MEGA Ltd MegaSync
+269,Microsoft Sysinternals ProcDump
+270,Microsoft Sysinternals PsExec
+271,PasswordFox
+272,PCHunter
+273,PuTTY Link (Plink)
+274,Seatbelt
+275,ScreenConnect (also known as ConnectWise)
+276,ThunderShell
+277,FlawedAmmyy
+278,SDBot
+279,Truebot
+280,DEWMODE
+281,LEMURLOOT
+282,Microsoft OneNote
+283,OpenSSL
+284,Kernel Driver
+285,Safengine Protector v2.4.0.0
+286,qTox
+287,Radmin
+288,PCHunter64
+289,Fscan
+290,vssadmin
+291,Brute Ratel
+292,MobaXterm
+293,NirCmd
+294,NSudo
+295,Eraser
+296,Networx
+297,BAT loader script
+298,VB script
+299,Windows start command
+300,BitLocker
+301,Deadbolt
+302,ech0raix
+303,GonnaCry
+304,Hidden Tear
+305,Jigsaw
+306,LockBit 2.0
+307,My Little Ransomware
+308,NxRansomware
+309,Ryuk
+310,YourRansom
+311,Mazafaka
+312,VMware ESXi
+313,VMware ESXi software
+314,Everything
+315,7za.exe
+316,Syncro
+317,Microsoft Remote Desktop Services
+318,Rubeus
+319,websites
+320,Go language
+321,Golang
+322,Remote Desktop services
+323,email
+324,KerberCache
+325,AV Remover
+326,VPNs
+327,Phishing emails
+328,Unit 221B
+329,Digital Ocean
+330,PowerShell backdoor
+331,EDR
+332,ETW
+333,error4.aspx
+334,pickers.aspx
+335,ClientBin.aspx
+336,win.bat
+337,bb.bat
+338,disable_defender.exe
+339,rwdsk.sys
+340,App_Web_bckwssht.dll
+341,Fast Reverse Proxy (FRP)
+342,Remote Desktop Protocol (RDP)
+343,Nekto/PriviCMD
+344,Coroxy/SystemBC
+345,Task Manager
+346,SystemBC
+347,PowerShell Empire
+348,WMI
+349,Nmap.exe
+350,Nping.exe
+351,Active Directory
+352,Group Policy Object
+353,Citrix server
+354,PowerShell loader
+355,League of Legends account checker tool
+356,Safengine Shielden
+357,Social Hacker
+358,Instagram Follower Bot
+359,Detect It Easy
+360,APLib
+361,Base64
+362,Google Software Update
+363,KeePass Password Safe
+364,regsvr32.exe
+365,spoolsv.exe
+366,Explorer.exe
+367,invoke-ReflectivePEInjection
+368,Cisco Secure Endpoint
+369,Advanced Malware Protection
+370,Confluence
+371,Apache Tomcat
+372,Intercept X
+373,CryptoGuard
+374,BUGHATCH
+375,quTox
+376,PasteBin
+377,Microsoft document
+378,GetToken.exe
+379,Telegram chatbot API
+380,ESXCLI
+381,SonicWall VPN
+382,Microsoft Exchange servers
+383,LoLBins
+384,netscanold
+385,C:\AdwCleaner\*
+386,C:\pvsw\*
+387,asWarPot.sys
+388,Nmap NSE script
+389,aswSP_ArPot2
+390,AnyDeskMSI
+391,XenArmor
+392,Trend Micro Vision One
+393,Zoho ManageEngine
+394,ADSS
+395,w3wp.exe
+396,rundll32.exe
+397,WerFault.exe
+398,CME
+399,Inveigh
+400,wmic
+401,BCDedit
+402,iisreset.exe
+403,arp
+404,Fsutil
+405,wevutil.exe
+406,reverse-ssh
+407,GO Simple Tunnel
+408,steal.exe
+409,Impacket's wmiexec
+410,WinRM
+411,RemCom
+412,PC Hunter
+413,Z0Miner
+414,Boxter
+415,UPX
+416,Exploit
+417,Chainalysis
+418,Crunchbase Pro
+419,Zoominfo
+420,Sentinel
+421,Cylance
+422,Trickbot botnet
+423,EmerDNS
+424,Emercoin
+425,PsKill
+426,RAMP
+427,Twitter
+428,Citrix
+429,Windows Servers
+430,virtual machine hypervisors
+431,commercial remote access tools
+432,open-source Windows utility
+433,Deployment Image Servicing and Management tool
+434,DISM.exe
+435,Windows Defender
+436,Project CODA
+437,Darkode
+438,phishing website
+439,SharpWMI
+440,Victim shaming blog
+441,procmon
+442,NtQuerySystemInformation
+443,EnumServicesStatusExW
+444,LDAP
+445,srvsvc.NetShareEnumAll
+446,WMIexec
+447,ColdFusion
+448,Net
+449,Armitage
+450,SharpView
+451,SharpChrome
+452,Sophos Intercept X
+453,Ghidra
+454,Windows Management Interface (WMI)
+455,Crypto++ Library
+456,File Transfer Appliance (FTA)
+457,Elliptic
+458,RED.ps1
+459,godirwalk
+460,Cybereason
+461,Unit221B
+462,BitMix
+463,Remote Desktop
+464,SSH
+465,Commvault
+466,Veeam
+467,MailEnable
+468,SQL
+469,Volume Shadow Copies
+470,PyInstaller
+471,ProxyLogon
+472,meterpreter
+473,Cobalt Strike DLL
+474,trevor.profile
+475,Visual Studio Community 2019
+476,.NET Framework
+477,Empire
+478,PowerSploit
+479,BleepingComputer
+480,Linux shell script
+481,certutil.exe
+482,Windows Group Policy Objects
+483,GPOs
+484,msiexec.exe
+485,Microsoft Installer
+486,Oracle VirtualBox
+487,VirtualBox
+488,SMB protocol
+489,ICMP
+490,Cisco Duo
+491,Cisco AMP for Endpoints
+492,AMP Threat Grid
+493,Umbrella
+494,Snort Subscriber Rule Set
+495,53662-53665
+496,Cisco Cloud Web Security
+497,Cisco ISR
+498,Meraki MX
+499,Cisco AMP users can use Orbital Advanced Search
+500,Next-Generation Firewall
+501,Next-Generation Intrusion Prevention System
+502,Web Security Appliance
+503,Email Security
+504,remote management tool
+505,CobaltStrike
+506,Update_Collector.exe
+507,IObit Uninstaller
+508,Black Talon Security
+509,Skype
+510,Lada Kalina
+511,Vkontakte
+512,Eternal Blue
+513,Rig
+514,Grandsoft
+515,runner
+516,DiskCryptor
+517,FIRST
+518,Nullsoft Installer
+519,M.E.Doc
+520,AMP
+521,Kaspersky Anti-virus
+522,MBRFilter
+523,DOUBLEPULSAR
+524,ETERNALBLUE
+525,Necurs
+526,Google
+527,Tor2Web
+528,Nuclear
+529,LockyDump
+530,PUMPKIN
+531,CWS
+532,WSA
+533,IPS
+534,NGFW
+535,ESA
+536,wscript.exe
+537,gpg.exe
+538,sDelete
+539,wmic.exe
+540,sprep86.dll
+541,sprep64.dll
+542,Angler exploit kit
+543,7zip.exe
+544,mshta.exe
+545,taskmgr.exe
+546,Angler
+547,Adobe Flash
+548,Internet Explorer
+549,Silverlight
+550,Visual C++
+551,Dalexis
+552,Elenoocka
+553,HTTP
+554,Tor proxy servers
+555,HTTPS
+556,exploit kits
+557,spam messages
+558,malvertising techniques
+559,I2P network proxies
+560,Tor network
+561,vssadmin.exe Delete Shadows /All /Quiet
+562,exploit kit
+563,ZwUnmapViewOfSection
+564,VirtualAllocEx
+565,WriteProcessMemory

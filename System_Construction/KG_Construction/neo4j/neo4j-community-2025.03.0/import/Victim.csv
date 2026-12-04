@@ -1,0 +1,325 @@
+id,entity_name
+1,Critical infrastructure enterprises
+2,Department of Government Efficiency
+3,DOGE
+4,developers
+5,financial technology companies
+6,Linux
+7,macOS
+8,Windows
+9,Orange
+10,600 institutions
+11,"1,000 victims"
+12,A rural hospital and nursing home in Georgia
+13,KELA
+14,corporate giants
+15,government entities
+16,AWS S3
+17,ESXi bare-metal hypervisor servers
+18,VMware
+19,TargetCompany
+20,Microsoft Windows
+21,Microsoft SQL servers
+22,Linux systems
+23,VMware ESXi environments
+24,CyberPanel
+25,healthcare industry
+26,Docker Remote API servers
+27,ESXi
+28,Latin American airline
+29,VMware ESXi
+30,manufacturing
+31,professional
+32,scientific
+33,technical services sectors
+34,Amazon Web Services (AWS)
+35,cloud services
+36,hybrid cloud environments
+37,businesses
+38,organizations
+39,Dahua Security
+40,NATO
+41,Ukraine
+42,210 victims
+43,enterprise networks
+44,U.S. organizations
+45,Israel
+46,Azerbaijan
+47,United Arab Emirates
+48,local government entities
+49,municipal governments
+50,financial institutions
+51,healthcare facilities
+52,Synnovis
+53,Active Directory domain
+54,Hemlock
+55,Sysco
+56,Sabre
+57,Cencora
+58,Fortune 50 company
+59,the global food distribution firm
+60,the travel booking giant
+61,the pharmaceutical giant
+62,the Fortune 500 list
+63,the U.S. Securities and Exchange Commission
+64,the foreign business unit
+65,the organizations themselves
+66,Defense
+67,Aerospace
+68,Nuclear
+69,Engineering
+70,Medical
+71,Energy
+72,"2,500 victims"
+73,"1,800"
+74,United States
+75,individuals
+76,hospitals
+77,schools
+78,government agencies
+79,Dubai
+80,German government websites
+81,PSG BANATSKI DVOR DOO
+82,healthcare organizations
+83,United Arab Emirates government
+84,NHS Scotland
+85,vCenters
+86,finance
+87,law
+88,Change Healthcare
+89,Fulton County
+90,Latin American region
+91,businesses in the healthcare and financial sectors
+92,Robb Pitts
+93,RedSense
+94,healthcare provider
+95,securities lending platform
+96,Fulton County District Attorney Fani Willis
+97,Donald Trump
+98,Juwuan Gaston
+99,Jeffery “Young Thug” Williams
+100,Judge Ural Glanville
+101,Fulton County District Attorney
+102,Microsoft Exchange servers
+103,healthcare sector
+104,ASD's ACSC
+105,Boeing Distribution Inc.
+106,MeridianLink
+107,Security and Exchange Commission
+108,Atlassian Confluence
+109,Circuit Court of Florida
+110,Matrix Telekom
+111,VMware/Carbon Black
+112,Databreaches.net
+113,CA/Browser Forum (CABF)
+114,Microsoft Windows computers
+115,healthcare and public health organizations
+116,Prospect Medical Holdings
+117,Bulgaria
+118,China
+119,Vietnam
+120,English-speaking countries
+121,defense and government entities
+122,Telecommunications
+123,finance industries
+124,government institutions
+125,US
+126,India
+127,Turkey
+128,Brazil
+129,Italy
+130,technology
+131,healthcare
+132,U.S. Department of Energy
+133,Oak Ridge Associated Universities
+134,DOE's Waste Isolation Pilot Plant
+135,Johns Hopkins University
+136,Shell
+137,Progress Software
+138,Federation of Indian Chambers of Commerce and Industry
+139,FICCI
+140,BopSoft
+141,Thawte
+142,VeriSign
+143,YI ZENG
+144,U.S.
+145,South Korea
+146,three organizations in the U.S.
+147,one in South Korea
+148,wealth management
+149,insurance providers
+150,pharmaceuticals
+151,daycare service in Canada
+152,Puerto Rico Aqueduct and Sewer Authority
+153,PRASA
+154,CoinPayments
+155,U.S. companies
+156,healthcare centers
+157,three Minnesota medical facilities
+158,Telecommunications sector
+159,Education sector
+160,Manufacturing sector
+161,cryptocurrency exchanges
+162,manufacturing and IT industries
+163,Thailand
+164,Indonesia
+165,healthcare and education sectors
+166,U.S. Department of Health and Human Services
+167,Windows devices
+168,Victim organizations
+169,Peter
+170,Ukrainian organizations
+171,Ukrainian tank manufacturer
+172,HENSOLDT France
+173,Semikron
+174,Jordan-based company
+175,HPH Sector
+176,VPN server
+177,Micro-Star
+178,Government of Albania
+179,Latin America
+180,Argentina
+181,Hungary
+182,Netherlands
+183,Spain
+184,K-12 institutions
+185,Asia
+186,Africa
+187,education
+188,Saudi Arabia
+189,South Africa
+190,defense contractors
+191,educational institutions
+192,manufacturers
+193,technology companies
+194,healthcare and medical industries
+195,Costa Rica’s national health service
+196,IVM
+197,Costa Rica’s Ministry of Finance
+198,VMware ESXi servers
+199,Zoom
+200,GoDaddy
+201,Health Service Executive
+202,cancer testing lab
+203,medical prescription service online
+204,biomedical testing facility
+205,pharmaceutical company
+206,spinal surgery center
+207,Colonial Pipeline
+208,Chainalysis
+209,Athens University School of Information Sciences and Technology
+210,Jeffrey Ladish
+211,Oakland
+212,Gizmodo
+213,LeMans Corp.
+214,CERT-UA
+215,428 hospitals
+216,Russia
+217,U.S. hospitals and healthcare providers
+218,medical facilities
+219,Washington Metropolitan Police Department
+220,domain controller
+221,other computers
+222,Administrator account
+223,target organization
+224,VMware ESXi hypervisor servers
+225,HSE
+226,Ireland’s Health Service Executive
+227,Hospital C
+228,Hospital L
+229,Microsoft Windows Domain Controller
+230,HSE’s national and local networks
+231,HSE’s backup infrastructure
+232,Healthcare Information Sharing and Analysis Group
+233,HIPAA
+234,Health Insurance Portability and Accountability Act
+235,H-ISAC
+236,NiceHash
+237,Bureau Veritas
+238,Central Bank Of Nigeria
+239,KrebsOnSecurity
+240,Critical Infrastructure Sector
+241,Transportation Sector
+242,Healthcare and Public Health Sector
+243,Australian organizations
+244,Kaseya
+245,U.S. Food and Agriculture Sector
+246,TTEC
+247,Bank of America
+248,Verizon
+249,Kaiser Permanente
+250,Stanford University Medical School
+251,University of California
+252,University of Maryland
+253,Krogers
+254,Jones Day
+255,Singtel
+256,Exchange server
+257,Syria
+258,pipeline company
+259,NASDAQ
+260,Coveware
+261,VirtualBox
+262,VMWare’s ESX
+263,RaceTrac Petroleum
+264,Accellion Inc
+265,Exchange servers
+266,Microsoft Exchange Server
+267,TSYS
+268,Cayan
+269,Global Payments Inc.
+270,Crytek
+271,Ubisoft
+272,Sky Lakes Medical Center
+273,St. Lawrence Health System
+274,Ridgeview Medical Center
+275,The University of Vermont Health Network
+276,Wyckoff Hospital
+277,R1 RCM Inc.
+278,Accretive Health Inc.
+279,Florence
+280,Steve Price
+281,Canadian agricultural production company
+282,Energias de Portugal
+283,EDP
+284,Diebold Nixdorf
+285,VCPI
+286,Auth0
+287,LastPass
+288,Office365
+289,Amazon
+290,Facebook
+291,LinkedIn
+292,Microsoft
+293,Twitter
+294,Synoptek
+295,IT services firm Complete Technology Solutions
+296,IT provider PerCSoft
+297,Allied Universal
+298,Complete Technology Solutions
+299,CTS
+300,National Veterinary Associates
+301,American manufacturing company
+302,PerCSoft
+303,DDR
+304,Baltimore
+305,XP
+306,Windows 2003
+307,Windows 7
+308,Windows Server 2008 R2
+309,Windows Server 2008
+310,DataResolution.net
+311,Cloudnine
+312,Google
+313,IBM
+314,Government
+315,ICS
+316,M.E.Doc
+317,Ukraine Cyber police
+318,Intellect Service
+319,Telefonica
+320,National Health Service
+321,FedEx
+322,Free
+323,Alice
+324,Royal Mail

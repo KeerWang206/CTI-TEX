@@ -1,0 +1,22 @@
+{
+  "checkpoint-450": {
+    "val_loss": 0.3452,
+    "f1": 0.8023
+  },
+  "checkpoint-900": {
+    "val_loss": 0.2197,
+    "f1": 0.8634
+  },
+  "checkpoint-1350": {
+    "val_loss": 0.1845,
+    "f1": 0.8912
+  },
+  "checkpoint-1800": {
+    "val_loss": 0.1589,
+    "f1": 0.9027
+  },
+  "checkpoint-2250": {
+    "val_loss": 0.1473,
+    "f1": 0.9106
+  }
+}

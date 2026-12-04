@@ -1,0 +1,247 @@
+id,entity_name
+1,Qilin
+2,ToyMaker
+3,Cactus
+4,initial access broker
+5,cybercriminals
+6,CrazyHunter
+7,Slow Pisces
+8,Bill Borguiann
+9,Babuk
+10,Medusa actors
+11,Medusa developers
+12,Medusa IABs
+13,Black Basta
+14,Anubis
+15,KELA
+16,Group-IB
+17,Ghost
+18,four Europeans
+19,8Base ransomware gang
+20,Embargo
+21,IntelBroker
+22,Codefinger
+23,Rostislav Panev
+24,Daniel-Christian Hulea
+25,Check Point Research
+26,Storm-0551
+27,ransomware gang
+28,Valencia
+29,ransomware group
+30,Water Bakunawa
+31,CosmicBeetle
+32,RansomHub
+33,Russian Military Cyber Actors
+34,GRU
+35,Unit 29155
+36,Frozenvista
+37,UNC2589
+38,UAC-0056
+39,Pioneer Kitten
+40,Fox Kitten
+41,UNC757
+42,Parisite
+43,RUBIDIUM
+44,Lemon Sandstorm
+45,Br0k3r
+46,Danesh Novin Sahand
+47,Sophos X-Ops
+48,Hunters International
+49,Dark Angels
+50,Brett Stone-Gross
+51,Russia-based cybercrime syndicate
+52,Ryuk
+53,DarkSide
+54,Ransomware-as-a-service
+55,Andariel
+56,DarkSeoul
+57,Silent Chollima
+58,Stonefly/Clasiopa
+59,PLUTONIUM
+60,Ruslan Magomedovich Astamirov
+61,Mikhail Vasiliev
+62,Play
+63,Prolific Puma
+64,Daixin Team
+65,NoName
+66,vampire
+67,Black Basta affiliates
+68,Dmitry Yuryevich Khoroshev
+69,LockBitSupp
+70,Putinkrab
+71,NeroWolfe
+72,Pin
+73,UAE
+74,LockBit group
+75,INC Ransom
+76,BlackCat
+77,ALPHV
+78,LockBit
+79,Notchy
+80,Flamingo group
+81,Spacecolon
+82,Bassterlord
+83,AL3xL7
+84,National Hazard Agency
+85,wazawaka
+86,Mikhail Matveev
+87,Ali_qushji
+88,protonleaks
+89,Ivan Kondratyev
+90,Artur Sungatov
+91,FIN7
+92,Wizard Spider
+93,EvilCorp
+94,Ivan Gennadievich Kondratyev
+95,Dutch Police
+96,Avast
+97,RA ransomware group
+98,ALPHV/BlackCat
+99,ransomware gangs
+100,8Base
+101,Scattered Spider
+102,Vice Society
+103,Truniger
+104,Semen7907
+105,Semyon Tretyakov
+106,Semyon Sergeyvich Tretyakov
+107,CyberSec
+108,Snatch Team
+109,Mihail Kolesnikov
+110,Snatch
+111,Team Truniger
+112,JCube Group
+113,Andrei Kolev
+114,RansomHouse
+115,Conti
+116,U.S. Department of Justice
+117,Dutch National Police
+118,Russian intelligence agencies
+119,Duck Hunt
+120,SecureWorks
+121,Monti
+122,nguyenvietphat
+123,Storm-0978
+124,RomCom
+125,Clop
+126,Cl0p
+127,TA505
+128,FIN11
+129,BianLian
+130,RA Group
+131,DPRK
+132,REvil
+133,Trickbot Group
+134,Vitaly “Bentley” Kovalev
+135,Russian intelligence services
+136,Evgeny “Slavik” Bogachev
+137,Ferrari
+138,threat actors
+139,Venus
+140,Cyble
+141,UAC-0118
+142,Iranian state cyber actors
+143,HomeLand Justice
+144,Iranian Islamic Revolutionary Guard Corps
+145,IRGC
+146,APT
+147,Najee Technology Hooshmand Fater LLC
+148,Afkar System Yazd Company
+149,Avos
+150,Karakurt
+151,Karakurt Team
+152,Karakurt Lair
+153,Hive
+154,unc1756
+155,BlackByte Ransomware Group
+156,Egregor
+157,Netfilim
+158,Maksim Berezan
+159,DirectConnection
+160,Albanec
+161,Aleksei Burkov
+162,Stern
+163,Conti gang
+164,Van
+165,Demon
+166,Mango
+167,Begemot
+168,Water Goblin
+169,Stormous
+170,Gamaredon
+171,Contileaks
+172,Alla Witte
+173,Ukrainian security researcher
+174,U.S. Department of Homeland Security
+175,Russian Federal Security Service
+176,Hof
+177,Target
+178,Kagas
+179,U.S. National Security Agency
+180,Mikhail P. Matveev
+181,Orange
+182,Boriselcin
+183,Sophos Rapid Response
+184,SophosLabs
+185,Jason Jenkins
+186,Roman Gennadyevich Muromsky
+187,Andrey Sergeevich Bessonov
+188,GandCrab
+189,Matthew Philbert
+190,Darkcloudowner
+191,DCReavers2
+192,Iserdo
+193,Skorjanc
+194,Fubar
+195,McCormick
+196,Babam
+197,Oluwaseun Medayedupin
+198,Nigeria Finance CERT
+199,Iranian government-sponsored APT group
+200,Yaroslav Vasinskyi
+201,Yaroslav Vasinksyi
+202,Yarik45
+203,Yaroslav2468
+204,Yevgeniy Igorevich Polyanin
+205,LK4D4
+206,Damnating
+207,Damn2life
+208,Noolleds
+209,Antunpitre
+210,Conti Ransom Gang
+211,REvil ransomware gang
+212,FIN12
+213,Atom Silo
+214,Ragnar Locker
+215,m1Geelka
+216,Sodinokibi
+217,KrebsOnSecurity
+218,Biden
+219,Intel 471
+220,XSS
+221,HAFNIUM
+222,Sebastien Vachon-Desjardins
+223,Fabian Wosar
+224,FS-ISAC
+225,Nikhil Hegde
+226,UNC1878
+227,Asnarök
+228,BulletToothTony
+229,Evil Corp
+230,Marcus Hutchins
+231,Jamie Hankins
+232,Matt Suiche
+233,Fraser Howard
+234,Anton Kalinin
+235,Unknown
+236,oneiilk2
+237,oneillk2
+238,Igor Prokopenko
+239,Igor Vladimirovich Prokopenko
+240,Lazarus Group
+241,TheShadowBrokers
+242,Necurs
+243,minercount
+244,cryptoconsulate
+245,C&C server
+246,Tovar

@@ -1,0 +1,60 @@
+id,entity_name
+1,Application Programming Interface (API) keys
+2,SSH keys
+3,code repository credentials
+4,intellectual property
+5,PII
+6,1.15TB of stolen data
+7,data
+8,private information
+9,Veeam backup credentials
+10,Kerberos authentication credentials
+11,credentials
+12,60-80GB
+13,victim's information
+14,Sensitive Data
+15,PHI
+16,Victim data
+17,3 TB of sensitive data
+18,Technical Documents
+19,private decryption key
+20,public key
+21,symmetric encryption/decryption key
+22,social security numbers
+23,resumes
+24,personal details
+25,Financial Data
+26,HR data
+27,Customer Information
+28,Personal data
+29,passports
+30,driver's licenses
+31,other documents
+32,Personally Identifiable Information
+33,login credentials
+34,healthcare insurance and payment data
+35,Discord tokens
+36,shadow copies
+37,Sensitive company data files
+38,670 gigabytes
+39,NFT
+40,DEFI
+41,DEX
+42,180GB of sensitive data
+43,P@ssw0rd
+44,agent$
+45,Volume Shadow copies
+46,email addresses
+47,first names
+48,phone numbers
+49,credit card information
+50,social security number
+51,employee tax and financial records
+52,10 gigabytes of data
+53,stolen data
+54,machine names
+55,patient records
+56,payment systems
+57,practice management software
+58,Ransomware
+59,AffilID

@@ -1,0 +1,280 @@
+id,entity_name
+1,Linux
+2,macOS
+3,Windows
+4,TargetCompany
+5,Microsoft Windows
+6,Microsoft SQL servers
+7,Linux systems
+8,VMware ESXi environments
+9,Amazon Web Services (AWS)
+10,Dahua Security
+11,NATO
+12,Ukraine
+13,U.S. organizations
+14,Israel
+15,Azerbaijan
+16,United Arab Emirates
+17,local government entities
+18,municipal governments
+19,financial institutions
+20,healthcare facilities
+21,Synnovis
+22,Active Directory domain
+23,Hemlock
+24,Sysco
+25,Sabre
+26,Cencora
+27,Fortune 50 company
+28,the global food distribution firm
+29,the travel booking giant
+30,the pharmaceutical giant
+31,the Fortune 500 list
+32,the U.S. Securities and Exchange Commission
+33,the foreign business unit
+34,the organizations themselves
+35,Defense
+36,Aerospace
+37,Nuclear
+38,Engineering
+39,Medical
+40,Energy
+41,ESXi
+42,VMware ESXi
+43,healthcare organizations
+44,vCenters
+45,VMWare
+46,finance
+47,law
+48,Change Healthcare
+49,Fulton County
+50,Latin American region
+51,businesses in the healthcare and financial sectors
+52,Robb Pitts
+53,RedSense
+54,healthcare provider
+55,securities lending platform
+56,Fulton County District Attorney Fani Willis
+57,Donald Trump
+58,Juwuan Gaston
+59,Jeffery “Young Thug” Williams
+60,Judge Ural Glanville
+61,Fulton County District Attorney
+62,Microsoft Exchange servers
+63,healthcare sector
+64,hospitals
+65,ASD's ACSC
+66,Boeing Distribution Inc.
+67,MeridianLink
+68,Security and Exchange Commission
+69,Atlassian Confluence
+70,Matrix Telekom
+71,VMware/Carbon Black
+72,Databreaches.net
+73,CA/Browser Forum (CABF)
+74,Microsoft Windows computers
+75,healthcare and public health organizations
+76,Prospect Medical Holdings
+77,Bulgaria
+78,China
+79,Vietnam
+80,English-speaking countries
+81,defense and government entities
+82,Telecommunications
+83,finance industries
+84,government institutions
+85,US
+86,India
+87,Turkey
+88,Brazil
+89,Italy
+90,technology
+91,healthcare
+92,U.S. Department of Energy
+93,Oak Ridge Associated Universities
+94,DOE's Waste Isolation Pilot Plant
+95,Johns Hopkins University
+96,Shell
+97,Progress Software
+98,Federation of Indian Chambers of Commerce and Industry
+99,FICCI
+100,BopSoft
+101,Thawte
+102,VeriSign
+103,YI ZENG
+104,U.S.
+105,South Korea
+106,three organizations in the U.S.
+107,one in South Korea
+108,manufacturing
+109,wealth management
+110,insurance providers
+111,pharmaceuticals
+112,daycare service in Canada
+113,CoinPayments
+114,U.S. companies
+115,healthcare centers
+116,three Minnesota medical facilities
+117,Telecommunications sector
+118,Education sector
+119,Manufacturing sector
+120,manufacturing and IT industries
+121,Thailand
+122,Indonesia
+123,healthcare and education sectors
+124,U.S. Department of Health and Human Services
+125,Windows devices
+126,Victim organizations
+127,Peter
+128,Semikron
+129,Jordan-based company
+130,HPH Sector
+131,VPN server
+132,Micro-Star
+133,Government of Albania
+134,Latin America
+135,Argentina
+136,Hungary
+137,Netherlands
+138,Spain
+139,K-12 institutions
+140,Asia
+141,Africa
+142,education
+143,Saudi Arabia
+144,South Africa
+145,defense contractors
+146,educational institutions
+147,manufacturers
+148,technology companies
+149,healthcare and medical industries
+150,Costa Rica’s national health service
+151,IVM
+152,Costa Rica’s Ministry of Finance
+153,VMware ESXi servers
+154,Zoom
+155,GoDaddy
+156,Health Service Executive
+157,cancer testing lab
+158,medical prescription service online
+159,biomedical testing facility
+160,pharmaceutical company
+161,spinal surgery center
+162,Colonial Pipeline
+163,Chainalysis
+164,Athens University School of Information Sciences and Technology
+165,Jeffrey Ladish
+166,Oakland
+167,Gizmodo
+168,LeMans Corp.
+169,CERT-UA
+170,428 hospitals
+171,Russia
+172,U.S. hospitals and healthcare providers
+173,medical facilities
+174,Washington Metropolitan Police Department
+175,domain controller
+176,other computers
+177,Administrator account
+178,target organization
+179,VMware ESXi hypervisor servers
+180,HSE
+181,Ireland’s Health Service Executive
+182,Hospital C
+183,Hospital L
+184,Microsoft Windows Domain Controller
+185,HSE’s national and local networks
+186,HSE’s backup infrastructure
+187,Healthcare Information Sharing and Analysis Group
+188,HIPAA
+189,Health Insurance Portability and Accountability Act
+190,H-ISAC
+191,NiceHash
+192,Bureau Veritas
+193,Central Bank Of Nigeria
+194,KrebsOnSecurity
+195,Critical Infrastructure Sector
+196,Transportation Sector
+197,Healthcare and Public Health Sector
+198,Australian organizations
+199,Kaseya
+200,U.S. Food and Agriculture Sector
+201,TTEC
+202,Bank of America
+203,Verizon
+204,Kaiser Permanente
+205,Stanford University Medical School
+206,University of California
+207,University of Maryland
+208,Krogers
+209,Jones Day
+210,Singtel
+211,Exchange server
+212,Syria
+213,pipeline company
+214,NASDAQ
+215,Coveware
+216,VirtualBox
+217,VMWare’s ESX
+218,RaceTrac Petroleum
+219,Accellion Inc
+220,Exchange servers
+221,Microsoft Exchange Server
+222,TSYS
+223,Cayan
+224,Global Payments Inc.
+225,Crytek
+226,Ubisoft
+227,Sky Lakes Medical Center
+228,St. Lawrence Health System
+229,Ridgeview Medical Center
+230,The University of Vermont Health Network
+231,Wyckoff Hospital
+232,R1 RCM Inc.
+233,Accretive Health Inc.
+234,Florence
+235,Steve Price
+236,Canadian agricultural production company
+237,Energias de Portugal
+238,EDP
+239,Diebold Nixdorf
+240,VCPI
+241,Auth0
+242,LastPass
+243,Office365
+244,Amazon
+245,Facebook
+246,LinkedIn
+247,Microsoft
+248,Twitter
+249,Synoptek
+250,IT services firm Complete Technology Solutions
+251,IT provider PerCSoft
+252,Allied Universal
+253,Complete Technology Solutions
+254,CTS
+255,National Veterinary Associates
+256,American manufacturing company
+257,PerCSoft
+258,DDR
+259,Baltimore
+260,XP
+261,Windows 2003
+262,Windows 7
+263,Windows Server 2008 R2
+264,Windows Server 2008
+265,DataResolution.net
+266,Cloudnine
+267,Google
+268,IBM
+269,Government
+270,ICS
+271,M.E.Doc
+272,Ukraine Cyber police
+273,Intellect Service
+274,Telefonica
+275,National Health Service
+276,FedEx
+277,Free
+278,Alice
+279,Royal Mail
