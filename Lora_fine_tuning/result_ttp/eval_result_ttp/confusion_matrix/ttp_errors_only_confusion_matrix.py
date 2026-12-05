@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, classification_report
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib
+from pathlib import Path
 
 
 matplotlib.rcParams['font.family'] = 'Microsoft YaHei'  # 设置中文字体
@@ -85,7 +86,7 @@ def analyze_ttp_errors_only(data):
 
 
 if __name__ == "__main__":
-    json_path = r'E:\GD\Lora_fine_tuning\result_ttp\eval_result_ttp\all_predictions.json'
+    json_path = Path(__file__).resolve().parent.parent / 'all_predictions.json'
 
     data = load_json_file(json_path)
     if data is None:

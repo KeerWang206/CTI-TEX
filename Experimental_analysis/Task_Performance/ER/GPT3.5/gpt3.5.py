@@ -7,7 +7,10 @@ from tqdm import tqdm
 import os
 
 # ============ 路径配置 ===============
-EVAL_DATA_PATH = "E:/GD/Dataset_Generation/ER/er_data_1800_eval.json"
+EVAL_DATA_PATH = os.path.abspath(os.path.join(
+    os.path.dirname(__file__), "..", "..", "..", "..",
+    "Dataset_Generation", "ER", "er_data_1800_eval.json"
+))
 OUTPUT_DIR = "./"  # 当前目录
 PATHS = {
     "report": f"{OUTPUT_DIR}/evaluation_report.txt",

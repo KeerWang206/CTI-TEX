@@ -1,6 +1,6 @@
 # **CTI-TEX**：基于 LLM参数高效微调的威胁情报智能抽取与分析系统
 
-本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取、归因分析和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/GD` 为例。需要 NVIDIA GPU 的步骤已单独注明。
+本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取、归因分析和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/CTI-TEX` 为例。需要 NVIDIA GPU 的步骤已单独注明。
 
 ## 1. 项目结构与流程
 
@@ -20,13 +20,13 @@
 先安装 Conda。训练和模型推理需要可用的 NVIDIA 驱动、CUDA 环境与足够的显存、内存和磁盘空间；实际资源需求随量化配置和批量大小变化。`requirements.txt` 汇总本仓库主流程使用的 Python 包，其中训练库固定为与现有 API 相近的一组版本。先按本机 CUDA 环境安装 PyTorch，再安装其余依赖；以下以 CUDA 12.1 为例：
 
 ```bash
-conda create -n gd python=3.11 -y
-conda activate gd
-cd /home/keer_unix/code/GD
+conda create -n cti-tex python=3.11 -y
+conda activate cti-tex
+cd /home/keer_unix/code/CTI-TEX
 python -m pip install --upgrade pip
 python -m pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r requirements.txt
-python -m ipykernel install --user --name gd --display-name "Python (gd)"
+python -m ipykernel install --user --name cti-tex --display-name "Python (CTI-TEX)"
 python -m pip check
 python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 ```
@@ -38,10 +38,10 @@ python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 在 [模型页面](https://huggingface.co/meta-llama/Llama-2-7b-hf) 用自己的 Hugging Face 账号申请并获得访问权限，再创建有读取权限的 Access Token。使用交互式登录，**不要把 token 写入 README、脚本、命令行参数或提交到 Git**。`hf auth logout` 仅在需要切换账号时使用。
 
 ```bash
-conda activate gd
+conda activate cti-tex
 hf auth login
 hf auth whoami
-cd /home/keer_unix/code/GD/Lora_fine_tuning
+cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
 hf download meta-llama/Llama-2-7b-hf \
   --local-dir autodl-tmp/llama_2_7b_hf \
   --exclude "*.bin"
@@ -56,8 +56,8 @@ hf download meta-llama/Llama-2-7b-hf \
 部分站点脚本使用 Selenium 和 Chrome，需先安装 Chrome/Chromium 与匹配的 ChromeDriver。多个脚本的 `Service(executable_path=...)` 目前写死为 Windows 路径 `D:\\keer-D\\chromedriver-win64\\chromedriver.exe`；在 Linux 上运行前，须把这些脚本中的路径改为本机 ChromeDriver 路径。某些中文站点脚本还读取 `MISTRAL_API_KEY` 环境变量；需要翻译功能时，可在当前 shell 中交互输入：`read -rsp 'Mistral API key: ' MISTRAL_API_KEY; echo; export MISTRAL_API_KEY`。
 
 ```bash
-conda activate gd
-cd /home/keer_unix/code/GD/System_Construction/Web_Crawler
+conda activate cti-tex
+cd /home/keer_unix/code/CTI-TEX/System_Construction/Web_Crawler
 python web_crawler.py
 ```
 
@@ -70,9 +70,9 @@ python web_crawler.py
 这三类数据有依赖顺序：`reports.json` → Topic `all_data.json` → Object `all_data.json` → ER `all_data_5000.json`。先在当前 shell 设置 `MISTRAL_API_KEY`；脚本会调用外部 Mistral API，可能产生费用。
 
 ```bash
-conda activate gd
+conda activate cti-tex
 read -rsp 'Mistral API key: ' MISTRAL_API_KEY; echo; export MISTRAL_API_KEY
-cd /home/keer_unix/code/GD/Dataset_Generation/Topic
+cd /home/keer_unix/code/CTI-TEX/Dataset_Generation/Topic
 python Topic_LLM.py
 python Split_Data.py
 
@@ -98,7 +98,7 @@ python Split_Data.py
 TTP 数据来自仓库中的 TRAM 和 MITRE ATT&CK 原始 JSON。先提取 TRAM 的四组数据，再从 MITRE ATT&CK 提取技术描述，合并成训练格式，最后拆分：
 
 ```bash
-cd /home/keer_unix/code/GD/Dataset_Generation/TTP/Data_TRAM
+cd /home/keer_unix/code/CTI-TEX/Dataset_Generation/TTP/Data_TRAM
 python Extract_Data_single.py
 python Extract_Data_multi.py
 python Extract_Data_attack.py
@@ -123,7 +123,7 @@ MITRE 的 `Extract_Technique.py` 当前只读取 `enterprise-attack.json` 并生
 三个 Notebook 都以 `Lora_fine_tuning/` 为工作目录，且从 `autodl-tmp/` 读取数据。先把训练和评估 JSON 放到该目录：
 
 ```bash
-cd /home/keer_unix/code/GD/Lora_fine_tuning
+cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
 mkdir -p autodl-tmp
 cp ../Dataset_Generation/TTP/ttp_data_{train,eval}.json autodl-tmp/
 cp ../Dataset_Generation/Topic/topic_data_{train,eval}.json autodl-tmp/
@@ -132,7 +132,7 @@ cp ../Dataset_Generation/ER/er_data_5000_{train,eval}.json autodl-tmp/
 jupyter notebook
 ```
 
-在 Jupyter 中选择 `Python (gd)` 内核，打开 `lora_fine-tuning.ipynb`，按需运行 TTP、Topic、Object、ER 单元。训练输出默认写到 `autodl-tmp/train_result_<任务>/`，最终适配器在其中的 `lora_llama2_final/`。Notebook 当前 ER 单元使用 **5000 样本版本**。
+在 Jupyter 中选择 `Python (CTI-TEX)` 内核，打开 `lora_fine-tuning.ipynb`，按需运行 TTP、Topic、Object、ER 单元。训练输出默认写到 `autodl-tmp/train_result_<任务>/`，最终适配器在其中的 `lora_llama2_final/`。Notebook 当前 ER 单元使用 **5000 样本版本**。
 
 **运行前需修改四个训练单元的 `formatting_prompts_func`：**当前函数按单条样本处理并返回字符串，而固定的 `trl==0.8.6` 在 `Dataset.map(batched=True)` 中传入一批样本，要求返回字符串列表。四个单元均可用下面的函数替换原函数；`SFTTrainer` 会自行分词并按默认的 512 token 上限截断：
 
@@ -161,7 +161,7 @@ def formatting_prompts_func(batch):
 `database_basic_information_extraction.py` 默认从**当前工作目录**读取 `autodl-tmp/reports.json` 和四个适配器。因此先在 `Lora_fine_tuning/` 下复制报告，再从该目录调用脚本；检查脚本顶部主程序里的模型路径，尤其是默认仍指向 `train_result_er_1800` 的 ER 路径，应与实际训练结果统一。
 
 ```bash
-cd /home/keer_unix/code/GD/Lora_fine_tuning
+cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
 cp ../System_Construction/Database/reports.json autodl-tmp/reports.json
 python ../System_Construction/KG_Construction/database_basic_information_extraction.py
 ```
@@ -176,7 +176,7 @@ cp autodl-tmp/reports.json ../System_Construction/Database/reports.json
 后续脚本均从 `System_Construction/Database/reports.json` 读取：
 
 ```bash
-cd /home/keer_unix/code/GD
+cd /home/keer_unix/code/CTI-TEX
 python System_Construction/KG_Construction/database_other_information_extraction.py
 python System_Construction/Attribution_Analysis/malware_information_integration.py
 python System_Construction/Attribution_Analysis/Attribution.py

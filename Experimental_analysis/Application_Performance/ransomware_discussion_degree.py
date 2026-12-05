@@ -186,7 +186,6 @@ def generate_rose_chart(data, title, output_file_path):
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     reports_file = os.path.join(script_dir, "..", "..", "System_Construction", "Database", "reports.json")
-    output_dir = os.path.join(script_dir, "..", "..", "System_vue_electron", "gd", "vite-project", "public")
 
     try:
         data_list = load_json_file(reports_file)
