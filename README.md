@@ -1,4 +1,4 @@
-# GD：勒索软件情报数据集与知识图谱
+# **CTI-TEX**：基于 LLM参数高效微调的威胁情报智能抽取与分析系统
 
 本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取、归因分析和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/GD` 为例。需要 NVIDIA GPU 的步骤已单独注明。
 
