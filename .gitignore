@@ -13,8 +13,10 @@ Lora_fine_tuning/autodl-tmp/
 **/logs/
 **/events.out.tfevents.*
 
+# Local demo videos
+Video/
+
 # Files exceeding GitHub's 100 MB per-file limit
 Database/reports.json
 Database/reports.before-extraction.json
-Video/Test_Models.mp4
 Experimental_analysis/Task_Performance/TTP/TTPDrill/**/stanford-corenlp-4.5.9-models.jar
