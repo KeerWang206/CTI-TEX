@@ -288,8 +288,8 @@ REPORT_LIST_URL = "https://www.anquanke.com/tag/%E7%BD%91%E7%BB%9C%E6%94%BB%E5%8
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    json_file = os.path.join(base_dir, "..", "..", "Database",'reports.json')
-    hash_file = os.path.join(base_dir, "..", "..", "Database",'reports_urls_hash.json')
+    json_file = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(base_dir, "..", "..", "Database")), "reports.json")
+    hash_file = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(base_dir, "..", "..", "Database")), "reports_urls_hash.json")
 
     crawled_urls = load_crawled_urls(hash_file)
 

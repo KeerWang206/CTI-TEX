@@ -2,22 +2,22 @@ from threading import Thread
 import subprocess
 import re
 import os
+import sys
 import time
 
 # 存储每个脚本获取到的新报告数量
 new_report_counts = {}
+website_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Website")
 
 def run_script(script):
     try:
-        script_path = os.path.join("Website", script)
-
         # 运行脚本并设置 cwd 为 Website 目录
         result = subprocess.run(
-            ["python", script],
+            [sys.executable, script],
             capture_output=True,
             text=True,
             encoding='utf-8',
-            cwd="Website"
+            cwd=website_dir
         )
         output = result.stdout
         # print(f"\n========== [{script}] 输出开始 ==========")
@@ -36,8 +36,7 @@ def run_script(script):
         print(f"执行脚本 {script} 时出错: {e}\n")
 
 def main():
-    script_dir = "Website"
-    scripts = [f for f in os.listdir(script_dir) if f.endswith(".py")]
+    scripts = [f for f in os.listdir(website_dir) if f.endswith(".py")]
 
     # 启动多线程执行所有子脚本
     threads = [Thread(target=run_script, args=(script,)) for script in scripts]

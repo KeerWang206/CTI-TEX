@@ -1,17 +1,20 @@
+from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 import json
 import random
 import time
-from datetime import datetime
 from requests.exceptions import RequestException
 import hashlib
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 import os
-from requests.exceptions import Timeout
 from langdetect import detect
+from requests.exceptions import Timeout
 
 # 配置信息
 mistral_api_key = os.environ.get("MISTRAL_API_KEY")
@@ -74,11 +77,26 @@ def translate_to_english(text):
         return None
 
     except Exception as e:
-        print(f"[9] 翻译失败: {e}")
+        print(f"[14] 翻译失败: {e}")
         return None  # 出错时返回原文
 
 
-# 使用 Selenium 获取页面内容
+# 自动点击 "Load More" 按钮
+def scroll_and_load_more(driver):
+    while True:
+        try:
+            load_more_button = WebDriverWait(driver, 5).until(
+                EC.element_to_be_clickable((By.XPATH, "//button[contains(@class, 'btn-load-more')]"))
+            )
+            print("点击 '加载更多' 按钮")
+            driver.execute_script("arguments[0].click();", load_more_button)
+            time.sleep(3)  # 等待加载
+        except Exception:
+            print("没有找到 '加载更多' 按钮或已经加载完所有内容")
+            break
+
+
+# 使用 Selenium 获取完整页面内容
 def get_page_content_1(url):
     chrome_options = Options()
     chrome_options.add_argument("--headless")  # 无头模式
@@ -88,15 +106,22 @@ def get_page_content_1(url):
 
     service = Service(executable_path='D:\\keer-D\\chromedriver-win64\\chromedriver.exe')  # 替换为你的 ChromeDriver 路径
     driver = webdriver.Chrome(service=service, options=chrome_options)
+
+    print("访问页面中...")
     driver.get(url)
-    time.sleep(10)  # 等待页面加载完成
+    time.sleep(5)  # 等待页面初次加载
+
+    # 自动点击 "Load More" 直到所有文章加载完成
+    scroll_and_load_more(driver)
+
+    # 获取完整 HTML
     html = driver.page_source
     driver.quit()
+
     return html
 
-
 # 报告页面的基础URL
-url = 'https://blog.netlab.360.com/'
+url = 'https://www.kanxue.com/index-more.htm#home_tab_box'
 
 # 生成随机请求头
 def get_random_headers():
@@ -116,32 +141,29 @@ def random_delay():
 def get_page_content_2(url, retries=3):
     for attempt in range(retries):
         try:
-            response = requests.get(url, headers=get_random_headers(), timeout=3)
+            response = requests.get(url, headers=get_random_headers(), timeout=10)
             if response.status_code == 200:
                 return response.text
             else:
-                print(f"[9] 请求失败，状态码: {response.status_code}")
+                print(f"[14] 请求失败，状态码: {response.status_code}")
         except RequestException as e:
-            print(f"[9] 请求异常，重试 {attempt + 1}/{retries}：{e}")
+            print(f"[14] 请求异常，重试 {attempt + 1}/{retries}：{e}")
             random_delay()
-    print("[9] 最终失败，跳过此页面。")
+    print("[14] 最终失败，跳过此页面。")
     return None
 
 # 解析获取报告正文
 def extract_content(div_element, part_name, newline_tags=None):
     if not div_element:
-        print(f"[9] 未找到 {part_name} 部分")
+        print(f"[14] 未找到 {part_name} 部分")
         return ""
 
     if newline_tags is None:
-        newline_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'caption', 'td', 'th']  # 默认的换行标签
+        newline_tags = ['h1', 'h2', 'h3', 'h4', 'p', 'li', 'caption', 'td', 'th']  # 默认的换行标签
 
-    # text_content = f"-------{part_name.upper()}-------\n"
     text_content = ""
 
-    # 遍历指定部分的所有子元素
     for element in div_element.descendants:
-        # 如果元素是标签，并且属于需要换行的标签
         if element.name in newline_tags:
             if element.name == 'h1':
                 text_content += "Heading 1: "
@@ -151,90 +173,79 @@ def extract_content(div_element, part_name, newline_tags=None):
                 text_content += "Heading 3: "
             if element.name == 'h4':
                 text_content += "Heading 4: "
-            if element.name == 'h5':
-                text_content += "Heading 5: "
-            if element.name == 'h6':
-                text_content += "Heading 6: "
-            text_content += element.get_text() + " \n"  # 去掉 strip=True，保留原始空格
+            text_content += element.get_text() + " \n"
 
     return text_content.strip() + "\n"
 
 def get_content(link):
     html = get_page_content_2(link)
-    if html:
-        soup = BeautifulSoup(html, 'html.parser')
-        main_div = soup.find('section', class_='gh-content gh-canvas')
-        main_content = extract_content(main_div, "main")
-        all_content = f"{main_content}"
-        return all_content
-    return ""  # 如果html为空，返回空字符串
+    soup = BeautifulSoup(html, 'html.parser')
+
+    main_div = soup.find('div', class_='content')
+    main_content = extract_content(main_div, "main")
+    all_content = f"{main_content}"
+    return all_content
 
 # 解析页面内容，提取文章
 def parse_page_content(html, crawled_urls, new_urls):
-    if html:
-        soup = BeautifulSoup(html, 'html.parser')
-        report_list = soup.find_all('article')
-        print(f"[9] 总共找到 {len(report_list)} 篇文章")
+    soup = BeautifulSoup(html, 'html.parser')
+    report_list = soup.find_all('div', class_='article-item common-item')
+    # print(f"[14] 总共找到 {len(report_list)} 篇文章")
 
-        reports = []
-        new_report_count = 0
-        for idx, report in enumerate(report_list, start=1):
-            title_element = report.find('h2')
-            title = title_element.get_text(strip=True) if title_element else "N/A"
-            # 仅当标题不是英文时才翻译
+    reports = []
+    new_report_count = 0
+    for idx, report in enumerate(report_list, start=1):
+        title_element = report.find('div', class_='title')
+        title = title_element.get_text(strip=True) if title_element else "N/A"
+        # 仅当标题不是英文时才翻译
+        try:
+            if detect(title) != 'en':
+                title_en = translate_to_english(title).strip().split('\n')[0]
+            else:
+                title_en = title
+        except Exception as e:
+            print(f"[9] 语言检测失败: {e}")
+            continue
+        link_element = report.find('a', href=True)
+        link = link_element['href'] if link_element else "N/A"
+        if not link.startswith('http'):
+            link = "https://bbs.kanxue.com/" + link
+        link_hash = hashlib.sha256(link.encode()).hexdigest()
+        if link_hash in crawled_urls:
+            print(f"[14] 报告 {title} 已爬取，跳过。")
+            continue
+        date_element = report.find('p', class_='publish')
+        raw_date = date_element.get_text(strip=True) if date_element else "N/A"
+        if raw_date:
             try:
-                if detect(title) != 'en':
-                    title_en = translate_to_english(title).strip().split('\n')[0]
-                else:
-                    title_en = title
-            except Exception as e:
-                print(f"[9] 语言检测失败: {e}")
-                continue
-            # title_en = title
-            link_element = report.find('a', href=True)
-            link = link_element['href'] if link_element else "N/A"
-            if not link.startswith('http'):
-                link = "https://blog.netlab.360.com/" + link
-            link_hash = hashlib.sha256(link.encode()).hexdigest()
-            if link_hash in crawled_urls:
-                print(f"[9] 报告 {title} 已爬取，跳过。")
-                continue
-            date_element = report.find('time')
-            date = date_element.get_text(strip=True) if date_element else "N/A"
-            formats = ["%b  %d,%Y", "%b %d, %Y", "%b %d %Y", "%B %d, %Y", "%B %d %Y"]  # 多种可能的格式
+                dt = datetime.strptime(raw_date, "%Y-%m-%d %H:%M:%S")
+                formatted_date = dt.strftime("%B %d, %Y")
+            except ValueError:
+                formatted_date = "Invalid date format"
+        else:
+            formatted_date = "N/A"
 
-            date_obj = None
-            for fmt in formats:
-                try:
-                    date_obj = datetime.strptime(date, fmt)
-                    break
-                except ValueError:
-                    continue
-            new_date = date_obj.strftime("%B %d, %Y")
-            content = get_content(link)
-            # 仅当内容不是英文时才翻译
-            try:
-                if detect(title) != 'en':
-                    content_en = translate_to_english(content)
-                else:
-                    content_en = content
-            except Exception as e:
-                print(f"[9] 语言检测失败: {e}")
-                continue
-
-            if content_en:
-                reports.append(
-                    {'platform': '360', 'title': title_en, 'link': link, 'date': new_date, 'content': content_en})
-                print(f"[9] 正在爬取第 {idx} 个报告:")
-                print(f"Platform: 360")
-                print(f"Title: \n{title}\n{title_en}")
-                print(f"Link: {link}")
-                print(f"Date: {new_date}")
-                print(f"Content: \n{content[:500]}...\n\n{content_en[:500]}...\n")
-                new_urls.add(link_hash)
-                new_report_count += 1
-        return reports, not report_list, new_report_count
-    return [], True, 0
+        content = get_content(link)
+        # 仅当内容不是英文时才翻译
+        try:
+            if detect(title) != 'en':
+                content_en = translate_to_english(content)
+            else:
+                content_en = content
+        except Exception as e:
+            print(f"[14] 语言检测失败: {e}")
+            continue
+        reports.append(
+            {'platform': 'kanxue', 'title': title_en, 'link': link, 'date': formatted_date, 'content': content_en})
+        print(f"[14] 正在爬取第 {idx} 个报告:")
+        print(f"Platform: kanxue")
+        print(f"Title: \n{title}\n{title_en}")
+        print(f"Link: {link}")
+        print(f"Date: {formatted_date}")
+        print(f"Content: \n{content[:500]}...\n\n{content_en[:500]}...\n")
+        new_urls.add(link_hash)
+        new_report_count += 1
+    return reports, not report_list, new_report_count
 
 
 # 保存数据到JSON文件
@@ -251,11 +262,11 @@ def save_to_json(reports, new_urls, file, hash_file):
 
     with open(file, 'w', encoding='utf-8') as f:
         json.dump(existing_data, f, ensure_ascii=False, indent=4)
-    print(f'[9] 数据已保存到 {file}')
+    print(f'[14] 数据已保存到 {file}')
 
     with open(hash_file, 'w', encoding='utf-8') as f:
         json.dump(list(existing_hash), f, ensure_ascii=False, indent=4)
-    print(f'[9] 已爬取网址哈希已保存到 {hash_file}')
+    print(f'[14] 已爬取网址哈希已保存到 {hash_file}')
 
 
 # 加载已爬取网址的哈希
@@ -266,12 +277,11 @@ def load_crawled_urls(hash_file):
     except (FileNotFoundError, json.JSONDecodeError):
         return set()
 
-
 # 主函数
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    json_file_path = os.path.join(script_dir, "..", "..", "Database",'reports.json')
-    hash_file_path = os.path.join(script_dir, "..", "..", "Database",'reports_urls_hash.json')
+    json_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports.json")
+    hash_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports_urls_hash.json")
 
     new_urls = set()
     reports = []
@@ -280,16 +290,16 @@ def main():
     if html:
         new_reports, is_empty, new_report_count = parse_page_content(html, crawled_urls, new_urls)
         if is_empty:
-            print("[9] 网页为空，未找到文章")
+            print("[14] 网页为空，未找到文章")
         else:
-            print("[9] 成功爬取文章")
+            print("[14] 成功爬取文章")
             reports.extend(new_reports)
     else:
-        print("[9] 无法获取网页内容")
+        print("[14] 无法获取网页内容")
 
     save_to_json(reports, new_urls, json_file_path, hash_file_path)
-    print(f'[9] 本次爬取到的新报告个数为: {new_report_count}')
-    print('[9] 爬取完成')
+    print(f'[14] 本次爬取到的新报告个数为: {new_report_count}')
+    print('[14] 爬取完成')
 
 if __name__ == '__main__':
     main()

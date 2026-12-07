@@ -10,12 +10,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 import os
-from googletrans import Translator
 from requests.exceptions import Timeout
 from langdetect import detect
-
-
-translator = Translator()
 
 # 配置信息
 mistral_api_key = os.environ.get("MISTRAL_API_KEY")
@@ -24,7 +20,7 @@ mistral_api_url = "https://api.mistral.ai/v1/chat/completions"
 def translate_to_english(text):
     try:
         if not text or not isinstance(text, str):
-            print("[10] 翻译失败：输入为空或格式错误")
+            print("[9] 翻译失败：输入为空或格式错误")
             return None
 
         # 发送翻译请求
@@ -78,7 +74,7 @@ def translate_to_english(text):
         return None
 
     except Exception as e:
-        print(f"[10] 翻译失败: {e}")
+        print(f"[9] 翻译失败: {e}")
         return None  # 出错时返回原文
 
 
@@ -99,8 +95,8 @@ def get_page_content_1(url):
     return html
 
 
-# 报告页面的基础 URL
-url = 'https://xz.aliyun.com/news?cate_id=20'
+# 报告页面的基础URL
+url = 'https://blog.netlab.360.com/'
 
 # 生成随机请求头
 def get_random_headers():
@@ -124,23 +120,24 @@ def get_page_content_2(url, retries=3):
             if response.status_code == 200:
                 return response.text
             else:
-                print(f"[10] 请求失败，状态码: {response.status_code}")
+                print(f"[9] 请求失败，状态码: {response.status_code}")
         except RequestException as e:
-            print(f"[10] 请求异常，重试 {attempt + 1}/{retries}：{e}")
+            print(f"[9] 请求异常，重试 {attempt + 1}/{retries}：{e}")
             random_delay()
-    print("[10] 最终失败，跳过此页面。")
+    print("[9] 最终失败，跳过此页面。")
     return None
 
 # 解析获取报告正文
 def extract_content(div_element, part_name, newline_tags=None):
     if not div_element:
-        print(f"[10] 未找到 {part_name} 部分")
+        print(f"[9] 未找到 {part_name} 部分")
         return ""
 
     if newline_tags is None:
         newline_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'caption', 'td', 'th']  # 默认的换行标签
 
-    text_content = "" # f"-------{part_name.upper()}-------\n"
+    # text_content = f"-------{part_name.upper()}-------\n"
+    text_content = ""
 
     # 遍历指定部分的所有子元素
     for element in div_element.descendants:
@@ -166,8 +163,8 @@ def get_content(link):
     html = get_page_content_2(link)
     if html:
         soup = BeautifulSoup(html, 'html.parser')
-        main_div = soup.find('div', class_='content')
-        main_content = main_div.get_text(strip=True) if main_div else ""
+        main_div = soup.find('section', class_='gh-content gh-canvas')
+        main_content = extract_content(main_div, "main")
         all_content = f"{main_content}"
         return all_content
     return ""  # 如果html为空，返回空字符串
@@ -177,14 +174,13 @@ def parse_page_content(html, crawled_urls, new_urls):
     if html:
         soup = BeautifulSoup(html, 'html.parser')
         report_list = soup.find_all('article')
-        # print(f"[10] 总共找到 {len(report_list)} 篇文章")
+        print(f"[9] 总共找到 {len(report_list)} 篇文章")
 
         reports = []
         new_report_count = 0
         for idx, report in enumerate(report_list, start=1):
             title_element = report.find('h2')
             title = title_element.get_text(strip=True) if title_element else "N/A"
-            title_en = translate_to_english(title)
             # 仅当标题不是英文时才翻译
             try:
                 if detect(title) != 'en':
@@ -194,13 +190,14 @@ def parse_page_content(html, crawled_urls, new_urls):
             except Exception as e:
                 print(f"[9] 语言检测失败: {e}")
                 continue
+            # title_en = title
             link_element = report.find('a', href=True)
             link = link_element['href'] if link_element else "N/A"
             if not link.startswith('http'):
                 link = "https://blog.netlab.360.com/" + link
             link_hash = hashlib.sha256(link.encode()).hexdigest()
             if link_hash in crawled_urls:
-                print(f"[10] 报告 {title} 已爬取，跳过。")
+                print(f"[9] 报告 {title} 已爬取，跳过。")
                 continue
             date_element = report.find('time')
             date = date_element.get_text(strip=True) if date_element else "N/A"
@@ -224,15 +221,16 @@ def parse_page_content(html, crawled_urls, new_urls):
             except Exception as e:
                 print(f"[9] 语言检测失败: {e}")
                 continue
-            if content:
+
+            if content_en:
                 reports.append(
-                    {'platform': 'FreeBuf', 'title': title_en, 'link': link, 'date': new_date, 'content': content})
-                print(f"[10] 正在爬取第 {idx} 个报告:")
-                print(f"Platform: FreeBuf")
-                print(f"Title: {title_en}")
+                    {'platform': '360', 'title': title_en, 'link': link, 'date': new_date, 'content': content_en})
+                print(f"[9] 正在爬取第 {idx} 个报告:")
+                print(f"Platform: 360")
+                print(f"Title: \n{title}\n{title_en}")
                 print(f"Link: {link}")
                 print(f"Date: {new_date}")
-                print(f"Content: \n{content[:500]}...\n")
+                print(f"Content: \n{content[:500]}...\n\n{content_en[:500]}...\n")
                 new_urls.add(link_hash)
                 new_report_count += 1
         return reports, not report_list, new_report_count
@@ -253,11 +251,11 @@ def save_to_json(reports, new_urls, file, hash_file):
 
     with open(file, 'w', encoding='utf-8') as f:
         json.dump(existing_data, f, ensure_ascii=False, indent=4)
-    print(f'[10] 数据已保存到 {file}')
+    print(f'[9] 数据已保存到 {file}')
 
     with open(hash_file, 'w', encoding='utf-8') as f:
         json.dump(list(existing_hash), f, ensure_ascii=False, indent=4)
-    print(f'[10] 已爬取网址哈希已保存到 {hash_file}')
+    print(f'[9] 已爬取网址哈希已保存到 {hash_file}')
 
 
 # 加载已爬取网址的哈希
@@ -272,8 +270,8 @@ def load_crawled_urls(hash_file):
 # 主函数
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    json_file_path = os.path.join(script_dir, "..", "..", "Database",'reports.json')
-    hash_file_path = os.path.join(script_dir, "..", "..", "Database",'reports_urls_hash.json')
+    json_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports.json")
+    hash_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports_urls_hash.json")
 
     new_urls = set()
     reports = []
@@ -282,16 +280,16 @@ def main():
     if html:
         new_reports, is_empty, new_report_count = parse_page_content(html, crawled_urls, new_urls)
         if is_empty:
-            print("[10] 网页为空，未找到文章")
+            print("[9] 网页为空，未找到文章")
         else:
-            print("[10] 成功爬取文章")
+            print("[9] 成功爬取文章")
             reports.extend(new_reports)
     else:
-        print("[10] 无法获取网页内容")
+        print("[9] 无法获取网页内容")
 
     save_to_json(reports, new_urls, json_file_path, hash_file_path)
-    print(f'[10] 本次爬取到的新报告个数为: {new_report_count}')
-    print('[10] 爬取完成')
+    print(f'[9] 本次爬取到的新报告个数为: {new_report_count}')
+    print('[9] 爬取完成')
 
 if __name__ == '__main__':
     main()

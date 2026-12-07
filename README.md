@@ -1,19 +1,28 @@
 # **CTI-TEX**：基于 LLM参数高效微调的威胁情报智能抽取与分析系统
 
-本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取、归因分析和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/CTI-TEX` 为例。需要 NVIDIA GPU 的步骤已单独注明。
+本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/CTI-TEX` 为例。需要 NVIDIA GPU 的步骤已单独注明。
 
 ## 1. 项目结构与流程
 
 | 目录 | 用途 | 主要产物 |
 | --- | --- | --- |
-| `System_Construction/Web_Crawler/` | 从安全网站采集报告 | `System_Construction/Database/reports.json` |
+| `Web_Crawler/` | 从安全网站采集报告 | `Database/reports.json` |
+| `Database/` | 保存报告、URL 哈希和分析数据 | `reports.json`、`reports_urls_hash.json` |
 | `Dataset_Generation/` | 构造 TTP、主题、核心对象、实体关系数据集 | 各任务的 `*_train.json`、`*_eval.json` |
 | `Lora_fine_tuning/` | 训练 LoRA 适配器并评估 | `autodl-tmp/train_result_*/` |
-| `System_Construction/KG_Construction/` | 将模型输出写回报告并生成图谱 CSV | `reports.json`、Neo4j `import/*.csv` |
-| `System_Construction/Attribution_Analysis/` | 汇总恶意软件信息与归因聚类 | `malware_information.json`、`malware_clusters.json` |
+| `KG_Construction/` | 将模型输出写回报告并生成图谱 CSV | `reports.json`、Neo4j `import/*.csv` |
 | `Experimental_analysis/` | 实验统计与绘图脚本 | 图表和统计结果 |
 
-推荐顺序：**环境 → 模型 → 爬虫 → 数据集 → 微调与评估 → 信息抽取 → 归因与图谱**。
+推荐顺序：**环境 → 模型 → 爬虫 → 数据集 → 微调与评估 → 信息抽取 → 图谱 CSV**。
+
+`Web_Crawler/`、`Database/` 和 `KG_Construction/` 位于仓库根目录。默认数据目录是 `Database/`；若要改用其他位置，在运行爬虫、数据集生成或图谱脚本前设置绝对路径 `CTI_TEX_DATA_DIR`，并先创建目录，例如：
+
+```bash
+export CTI_TEX_DATA_DIR=/path/to/cti-tex-data
+mkdir -p "$CTI_TEX_DATA_DIR"
+```
+
+生成图谱 CSV 时还可设置 `CTI_TEX_CSV_DIR` 覆盖默认的 Neo4j `import/` 目录。两个变量均只影响当前 shell 及其启动的进程。
 
 ## 2. 创建环境
 
@@ -57,11 +66,11 @@ hf download meta-llama/Llama-2-7b-hf \
 
 ```bash
 conda activate cti-tex
-cd /home/keer_unix/code/CTI-TEX/System_Construction/Web_Crawler
+cd /home/keer_unix/code/CTI-TEX/Web_Crawler
 python web_crawler.py
 ```
 
-入口会**并发运行 `Website/` 下全部 `.py` 文件**。报告和 URL 哈希记录位于 `../Database/reports.json`、`../Database/reports_urls_hash.json`。请先备份这两个文件再重跑采集。当前入口只从子进程标准输出提取“新报告数量”，没有汇报子进程退出码或标准错误；显示 `0` 不足以证明该站点运行成功。调试单个站点时可在此目录执行，例如 `python 'Website/2. trendmicro.py'`，查看完整错误信息。
+入口会**并发运行 `Website/` 下全部 `.py` 文件**。报告和 URL 哈希记录默认位于 `../Database/reports.json`、`../Database/reports_urls_hash.json`；设置 `CTI_TEX_DATA_DIR` 后改用指定目录。请先备份这两个文件再重跑采集。当前入口只从子进程标准输出提取“新报告数量”，没有汇报子进程退出码或标准错误；显示 `0` 不足以证明该站点运行成功。调试单个站点时可在此目录执行，例如 `python 'Website/2. trendmicro.py'`，查看完整错误信息。
 
 ## 5. 生成数据集
 
@@ -85,7 +94,7 @@ python ER_LLM.py
 python Split_Data.py
 ```
 
-`Topic_LLM.py` 从 `System_Construction/Database/reports.json` 读取采集结果；`Object_LLM.py` 只处理 Topic 标为 `yes` 的报告；`ER_LLM.py` 从 Object 数据提取实体与关系，当前默认最多抽样 5000 条。每个 `Split_Data.py` 默认按 8:2 随机拆分，输出如下：
+`Topic_LLM.py` 默认从 `Database/reports.json` 读取采集结果，也支持 `CTI_TEX_DATA_DIR`；`Object_LLM.py` 只处理 Topic 标为 `yes` 的报告；`ER_LLM.py` 从 Object 数据提取实体与关系，当前默认最多抽样 5000 条。每个 `Split_Data.py` 默认按 8:2 随机拆分，输出如下：
 
 | 任务 | 训练数据 | 评估数据 |
 | --- | --- | --- |
@@ -162,28 +171,26 @@ def formatting_prompts_func(batch):
 
 ```bash
 cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
-cp ../System_Construction/Database/reports.json autodl-tmp/reports.json
-python ../System_Construction/KG_Construction/database_basic_information_extraction.py
+DATA_DIR="${CTI_TEX_DATA_DIR:-../Database}"
+cp "$DATA_DIR/reports.json" autodl-tmp/reports.json
+python ../KG_Construction/database_basic_information_extraction.py
 ```
 
 该脚本会更新 `autodl-tmp/reports.json`。确认结果后，可备份并复制回数据库目录：
 
 ```bash
-cp ../System_Construction/Database/reports.json ../System_Construction/Database/reports.before-extraction.json
-cp autodl-tmp/reports.json ../System_Construction/Database/reports.json
+cp "$DATA_DIR/reports.json" "$DATA_DIR/reports.before-extraction.json"
+cp autodl-tmp/reports.json "$DATA_DIR/reports.json"
 ```
 
-后续脚本均从 `System_Construction/Database/reports.json` 读取：
+图谱脚本从 `Database/reports.json` 读取；设置 `CTI_TEX_DATA_DIR` 后读取指定目录：
 
 ```bash
 cd /home/keer_unix/code/CTI-TEX
-python System_Construction/KG_Construction/database_other_information_extraction.py
-python System_Construction/Attribution_Analysis/malware_information_integration.py
-python System_Construction/Attribution_Analysis/Attribution.py
-python System_Construction/KG_Construction/generate_neo4j_import_csv.py
+python KG_Construction/generate_neo4j_import_csv.py
 ```
 
-最后一条命令把实体和关系列表写到 `System_Construction/KG_Construction/neo4j/neo4j-community-2025.03.0/import/`。仓库内附带的 Neo4j 目录包含 Windows 启动脚本；Linux 用户需另行安装 Neo4j，再根据生成的 CSV 表头、节点类型和关系类型编写导入命令。生成 CSV 并不等于已经创建或启动图数据库。
+最后一条命令默认把实体和关系列表写到 `KG_Construction/neo4j/neo4j-community-2025.03.0/import/`。如需写到其他位置，可先执行 `export CTI_TEX_CSV_DIR=/path/to/neo4j-import`。仓库内附带的 Neo4j 目录包含 Windows 启动脚本；Linux 用户需另行安装 Neo4j，再根据生成的 CSV 表头、节点类型和关系类型编写导入命令。生成 CSV 并不等于已经创建或启动图数据库。
 
 ## 8. 常见问题
 

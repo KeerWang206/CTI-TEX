@@ -246,8 +246,8 @@ def load_crawled_urls(hash_file):
 # 主函数
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    json_file_path = os.path.join(script_dir, "..", "..", "Database",'reports.json')
-    hash_file_path = os.path.join(script_dir, "..", "..", "Database",'reports_urls_hash.json')
+    json_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports.json")
+    hash_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports_urls_hash.json")
 
     reports = []
     new_urls = set()

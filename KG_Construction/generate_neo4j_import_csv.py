@@ -6,10 +6,16 @@ import os
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
 # JSON文件路径
-json_file_path = os.path.join(script_dir, "..", "Database", 'reports.json')
+json_file_path = os.path.join(
+    os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "Database")),
+    "reports.json",
+)
 
 # 输出目录路径
-output_dir = os.path.join(script_dir, "neo4j", 'neo4j-community-2025.03.0', 'import')
+output_dir = os.environ.get(
+    "CTI_TEX_CSV_DIR",
+    os.path.join(script_dir, "neo4j", "neo4j-community-2025.03.0", "import"),
+)
 
 # 如果输出目录不存在，创建它
 if not os.path.exists(output_dir):

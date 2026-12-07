@@ -1,4 +1,5 @@
 import requests
+from datetime import datetime
 from bs4 import BeautifulSoup
 import json
 import random
@@ -22,7 +23,7 @@ mistral_api_url = "https://api.mistral.ai/v1/chat/completions"
 def translate_to_english(text):
     try:
         if not text or not isinstance(text, str):
-            print("[13] 翻译失败：输入为空或格式错误")
+            print("[9] 翻译失败：输入为空或格式错误")
             return None
 
         # 发送翻译请求
@@ -76,7 +77,7 @@ def translate_to_english(text):
         return None
 
     except Exception as e:
-        print(f"[13] 翻译失败: {e}")
+        print(f"[14] 翻译失败: {e}")
         return None  # 出错时返回原文
 
 
@@ -120,7 +121,7 @@ def get_page_content_1(url):
     return html
 
 # 报告页面的基础URL
-url = 'https://www.4hou.com/category/technology'
+url = 'https://www.kanxue.com/index-more.htm#home_tab_box'
 
 # 生成随机请求头
 def get_random_headers():
@@ -144,17 +145,17 @@ def get_page_content_2(url, retries=3):
             if response.status_code == 200:
                 return response.text
             else:
-                print(f"[13] 请求失败，状态码: {response.status_code}")
+                print(f"[14] 请求失败，状态码: {response.status_code}")
         except RequestException as e:
-            print(f"[13] 请求异常，重试 {attempt + 1}/{retries}：{e}")
+            print(f"[14] 请求异常，重试 {attempt + 1}/{retries}：{e}")
             random_delay()
-    print("[13] 最终失败，跳过此页面。")
+    print("[14] 最终失败，跳过此页面。")
     return None
 
 # 解析获取报告正文
 def extract_content(div_element, part_name, newline_tags=None):
     if not div_element:
-        print(f"[13] 未找到 {part_name} 部分")
+        print(f"[14] 未找到 {part_name} 部分")
         return ""
 
     if newline_tags is None:
@@ -189,7 +190,7 @@ def get_content(link):
 def parse_page_content(html, crawled_urls, new_urls):
     soup = BeautifulSoup(html, 'html.parser')
     report_list = soup.find_all('div', class_='article-item common-item')
-    # print(f"[13] 总共找到 {len(report_list)} 篇文章")
+    # print(f"[14] 总共找到 {len(report_list)} 篇文章")
 
     reports = []
     new_report_count = 0
@@ -208,21 +209,21 @@ def parse_page_content(html, crawled_urls, new_urls):
         link_element = report.find('a', href=True)
         link = link_element['href'] if link_element else "N/A"
         if not link.startswith('http'):
-            link = "https://www.4hou.com/posts/" + link
+            link = "https://bbs.kanxue.com/" + link
         link_hash = hashlib.sha256(link.encode()).hexdigest()
         if link_hash in crawled_urls:
-            print(f"[13] 报告 {title} 已爬取，跳过。")
+            print(f"[14] 报告 {title} 已爬取，跳过。")
             continue
         date_element = report.find('p', class_='publish')
         raw_date = date_element.get_text(strip=True) if date_element else "N/A"
-        # if raw_date:
-        #     try:
-        #         dt = datetime.strptime(raw_date, "%Y-%m-%d %H:%M:%S")
-        #         formatted_date = dt.strftime("%B %d, %Y")
-        #     except ValueError:
-        #         formatted_date = "Invalid date format"
-        # else:
-        #     formatted_date = "N/A"
+        if raw_date:
+            try:
+                dt = datetime.strptime(raw_date, "%Y-%m-%d %H:%M:%S")
+                formatted_date = dt.strftime("%B %d, %Y")
+            except ValueError:
+                formatted_date = "Invalid date format"
+        else:
+            formatted_date = "N/A"
         formatted_date = raw_date
 
         content = get_content(link)
@@ -233,12 +234,12 @@ def parse_page_content(html, crawled_urls, new_urls):
             else:
                 content_en = content
         except Exception as e:
-            print(f"[13] 语言检测失败: {e}")
+            print(f"[14] 语言检测失败: {e}")
             continue
         reports.append(
-            {'platform': '4hou', 'title': title_en, 'link': link, 'date': formatted_date, 'content': content_en})
-        print(f"[13] 正在爬取第 {idx} 个报告:")
-        print(f"Platform: 4hou")
+            {'platform': '跳跳糖', 'title': title_en, 'link': link, 'date': formatted_date, 'content': content_en})
+        print(f"[14] 正在爬取第 {idx} 个报告:")
+        print(f"Platform: 跳跳糖")
         print(f"Title: \n{title}\n{title_en}")
         print(f"Link: {link}")
         print(f"Date: {formatted_date}")
@@ -262,11 +263,11 @@ def save_to_json(reports, new_urls, file, hash_file):
 
     with open(file, 'w', encoding='utf-8') as f:
         json.dump(existing_data, f, ensure_ascii=False, indent=4)
-    print(f'[13] 数据已保存到 {file}')
+    print(f'[14] 数据已保存到 {file}')
 
     with open(hash_file, 'w', encoding='utf-8') as f:
         json.dump(list(existing_hash), f, ensure_ascii=False, indent=4)
-    print(f'[13] 已爬取网址哈希已保存到 {hash_file}')
+    print(f'[14] 已爬取网址哈希已保存到 {hash_file}')
 
 
 # 加载已爬取网址的哈希
@@ -280,8 +281,8 @@ def load_crawled_urls(hash_file):
 # 主函数
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    json_file_path = os.path.join(script_dir, "..", "..", "Database",'reports.json')
-    hash_file_path = os.path.join(script_dir, "..", "..", "Database",'reports_urls_hash.json')
+    json_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports.json")
+    hash_file_path = os.path.join(os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")), "reports_urls_hash.json")
 
     new_urls = set()
     reports = []
@@ -290,16 +291,16 @@ def main():
     if html:
         new_reports, is_empty, new_report_count = parse_page_content(html, crawled_urls, new_urls)
         if is_empty:
-            print("[13] 网页为空，未找到文章")
+            print("[14] 网页为空，未找到文章")
         else:
-            print("[13] 成功爬取文章")
+            print("[14] 成功爬取文章")
             reports.extend(new_reports)
     else:
-        print("[13] 无法获取网页内容")
+        print("[14] 无法获取网页内容")
 
     save_to_json(reports, new_urls, json_file_path, hash_file_path)
-    print(f'[13] 本次爬取到的新报告个数为: {new_report_count}')
-    print('[13] 爬取完成')
+    print(f'[14] 本次爬取到的新报告个数为: {new_report_count}')
+    print('[14] 爬取完成')
 
 if __name__ == '__main__':
     main()

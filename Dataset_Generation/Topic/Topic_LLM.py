@@ -87,7 +87,10 @@ def save_report_to_json(report_text, file_name, output_dir, confirmation):
 if __name__ == "__main__":
     try:
         script_dir = os.path.dirname(os.path.abspath(__file__))  # 获取当前脚本所在目录
-        report_file_path = os.path.join(script_dir, "..", "..", "System_Construction", "Database", "reports.json")
+        report_file_path = os.path.join(
+            os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")),
+            "reports.json",
+        )
         output_file_path = os.path.join(script_dir, "all_data.json")
 
         with open(report_file_path, 'r', encoding='utf-8') as file:

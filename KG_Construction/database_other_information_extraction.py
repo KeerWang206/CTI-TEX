@@ -74,7 +74,10 @@ def extract_info(entities_and_relationships, core_object):
 if __name__ == "__main__":
     try:
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        json_file_path = os.path.join(script_dir, "..", "Database", 'reports.json')
+        json_file_path = os.path.join(
+            os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "Database")),
+            "reports.json",
+        )
 
         # 读取 JSON 文件
         with open(json_file_path, 'r', encoding='utf-8') as file:
