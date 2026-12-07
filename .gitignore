@@ -13,6 +13,10 @@ Lora_fine_tuning/data/
 **/checkpoint-*/
 **/logs/
 **/events.out.tfevents.*
+# LoRA adapters, evaluation outputs, and generated figures (keep analysis code)
+Lora_fine_tuning/results/**
+!Lora_fine_tuning/results/**/
+!Lora_fine_tuning/results/**/*.py
 KG_Construction/output/
 
 # Local demo videos
