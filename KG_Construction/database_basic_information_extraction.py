@@ -452,16 +452,16 @@ def process(core_object, entities_and_relationships, ttp):
 
 if __name__ == "__main__":
     try:
-        default_work_dir = Path(__file__).resolve().parents[1] / "Lora_fine_tuning" / "autodl-tmp"
+        default_work_dir = Path(__file__).resolve().parents[1] / "Lora_fine_tuning"
         work_dir = Path(os.environ.get("CTI_TEX_WORK_DIR", default_work_dir)).expanduser().resolve()
-        json_file_path = work_dir / "reports.json"
+        json_file_path = work_dir / "data" / "reports.json"
 
         # Paths match the 5000-sample ER training flow in the README.
-        base_model_path = os.environ.get("CTI_TEX_BASE_MODEL", str(work_dir / "llama_2_7b_hf"))
-        topic_model_path = str(work_dir / "train_result_topic" / "lora_llama2_final")
-        object_model_path = str(work_dir / "train_result_object" / "lora_llama2_final")
-        er_model_path = str(work_dir / "train_result_er_5000" / "lora_llama2_final")
-        ttp_model_path = str(work_dir / "train_result_ttp" / "lora_llama2_final")
+        base_model_path = os.environ.get("CTI_TEX_BASE_MODEL", str(work_dir / "base_models" / "llama-2-7b-hf"))
+        topic_model_path = str(work_dir / "results" / "topic" / "train" / "final_adapter")
+        object_model_path = str(work_dir / "results" / "object" / "train" / "final_adapter")
+        er_model_path = str(work_dir / "results" / "er" / "5000" / "train" / "final_adapter")
+        ttp_model_path = str(work_dir / "results" / "ttp" / "train" / "final_adapter")
 
         # 加载模型
         print("加载模型中...")

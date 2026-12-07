@@ -1,9 +1,0 @@
-# exclude items not needed/conflict on docker image
-
-.git
-.idea
-.DS_Store
-.github
-venv
-.venv
-.tox

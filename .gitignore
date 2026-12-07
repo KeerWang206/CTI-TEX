@@ -5,8 +5,9 @@ __pycache__/
 .env
 .env.*
 
-# Downloaded base models and local training workspace
-Lora_fine_tuning/autodl-tmp/
+# Downloaded base models and local training data
+Lora_fine_tuning/base_models/
+Lora_fine_tuning/data/
 
 # Intermediate model checkpoints and logs
 **/checkpoint-*/

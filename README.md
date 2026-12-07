@@ -9,9 +9,8 @@
 | `Web_Crawler/` | 从安全网站采集报告 | `Database/reports.json` |
 | `Database/` | 保存报告、URL 哈希和分析数据 | `reports.json`、`reports_urls_hash.json` |
 | `Dataset_Generation/` | 构造 TTP、主题、核心对象、实体关系数据集 | 各任务的 `*_train.json`、`*_eval.json` |
-| `Lora_fine_tuning/` | 训练 LoRA 适配器并评估 | `autodl-tmp/train_result_*/` |
+| `Lora_fine_tuning/` | 训练 LoRA 适配器、评估与指标汇总绘图 | `results/<任务>/`、`results/metrics_summary/` |
 | `KG_Construction/` | 将模型输出写回报告并生成图谱 CSV | `reports.json`、Neo4j `import/*.csv` |
-| `Experimental_analysis/` | 实验统计与绘图脚本 | 图表和统计结果 |
 
 推荐顺序：**环境 → 模型 → 爬虫 → 数据集 → 微调与评估 → 信息抽取 → 图谱 CSV**。
 
@@ -54,13 +53,13 @@ hf auth login
 hf auth whoami
 cd "$CTI_TEX_ROOT"/Lora_fine_tuning
 hf download meta-llama/Llama-2-7b-hf \
-  --local-dir autodl-tmp/llama_2_7b_hf \
+  --local-dir base_models/llama-2-7b-hf \
   --exclude "*.bin"
 ```
 
-此命令下载 `safetensors` 权重并排除旧的 `.bin` 权重。下载后检查 `autodl-tmp/llama_2_7b_hf/` 中是否有模型配置、分词器文件和全部权重分片。CLI 用法见 [Hugging Face 官方文档](https://huggingface.co/docs/huggingface_hub/guides/cli)。该目录已被 `.gitignore` 排除。
+此命令下载 `safetensors` 权重并排除旧的 `.bin` 权重。下载后检查 `base_models/llama-2-7b-hf/` 中是否有模型配置、分词器文件和全部权重分片。CLI 用法见 [Hugging Face 官方文档](https://huggingface.co/docs/huggingface_hub/guides/cli)。该目录已被 `.gitignore` 排除。
 
-训练、评估 Notebook 和信息抽取脚本默认使用下载到 `autodl-tmp/llama_2_7b_hf` 的本地基础模型。信息抽取脚本可通过 `CTI_TEX_BASE_MODEL` 指向其他模型路径或 Hugging Face 模型 ID。
+训练、评估 Notebook 和信息抽取脚本默认使用下载到 `base_models/llama-2-7b-hf` 的本地基础模型。信息抽取脚本可通过 `CTI_TEX_BASE_MODEL` 指向其他模型路径或 Hugging Face 模型 ID。
 
 ## 4. 运行爬虫
 
@@ -131,19 +130,19 @@ MITRE 的 `Extract_Technique.py` 当前只读取 `enterprise-attack.json` 并生
 
 ## 6. LoRA 微调与评估
 
-三个 Notebook 都以 `Lora_fine_tuning/` 为工作目录，且从 `autodl-tmp/` 读取数据。先把训练和评估 JSON 放到该目录：
+三个 Notebook 都以 `Lora_fine_tuning/` 为工作目录，且从 `data/` 读取数据。先把训练和评估 JSON 放到该目录：
 
 ```bash
 cd "$CTI_TEX_ROOT"/Lora_fine_tuning
-mkdir -p autodl-tmp
-cp ../Dataset_Generation/TTP/ttp_data_{train,eval}.json autodl-tmp/
-cp ../Dataset_Generation/Topic/topic_data_{train,eval}.json autodl-tmp/
-cp ../Dataset_Generation/Object/object_data_{train,eval}.json autodl-tmp/
-cp ../Dataset_Generation/ER/er_data_5000_{train,eval}.json autodl-tmp/
+mkdir -p data
+cp ../Dataset_Generation/TTP/ttp_data_{train,eval}.json data/
+cp ../Dataset_Generation/Topic/topic_data_{train,eval}.json data/
+cp ../Dataset_Generation/Object/object_data_{train,eval}.json data/
+cp ../Dataset_Generation/ER/er_data_5000_{train,eval}.json data/
 jupyter notebook
 ```
 
-在 Jupyter 中选择 `Python (CTI-TEX)` 内核，打开 `lora_fine-tuning.ipynb`，按需运行 TTP、Topic、Object、ER 单元。训练输出默认写到 `autodl-tmp/train_result_<任务>/`，最终适配器在其中的 `lora_llama2_final/`。Notebook 当前 ER 单元使用 **5000 样本版本**。
+在 Jupyter 中选择 `Python (CTI-TEX)` 内核，打开 `lora_fine_tuning.ipynb`，按需运行 TTP、Topic、Object、ER 单元。训练输出默认写到 `results/<任务>/train/`（ER 为 `results/er/<样本数>/train/`），最终适配器在其中的 `final_adapter/`。Notebook 当前 ER 单元使用 **5000 样本版本**。
 
 四个训练单元的 `formatting_prompts_func` 已按 `trl==0.8.6` 的批处理接口返回字符串列表；`SFTTrainer` 会自行分词并按默认的 512 token 上限截断。
 
@@ -151,21 +150,21 @@ jupyter notebook
 
 ## 7. 抽取报告信息与构建图谱数据
 
-`database_basic_information_extraction.py` 默认从仓库的 `Lora_fine_tuning/autodl-tmp/` 读取报告、基础模型和四个适配器；ER 适配器默认使用 `train_result_er_5000`。若工作目录在仓库外，可设置 `CTI_TEX_WORK_DIR` 为包含这些文件的绝对路径。先复制报告，再运行脚本：
+`database_basic_information_extraction.py` 默认从仓库的 `Lora_fine_tuning/` 读取基础模型（`base_models/llama-2-7b-hf`）、四个适配器（`results/<任务>/train/final_adapter`）以及 `data/reports.json`；ER 适配器默认使用 `results/er/5000/train/final_adapter`。若工作目录在仓库外，可设置 `CTI_TEX_WORK_DIR` 为包含这些子目录的绝对路径。先复制报告，再运行脚本：
 
 ```bash
 DATA_DIR="${CTI_TEX_DATA_DIR:-$CTI_TEX_ROOT/Database}"
-WORK_DIR="${CTI_TEX_WORK_DIR:-$CTI_TEX_ROOT/Lora_fine_tuning/autodl-tmp}"
-mkdir -p "$WORK_DIR"
-cp "$DATA_DIR/reports.json" "$WORK_DIR/reports.json"
+WORK_DIR="${CTI_TEX_WORK_DIR:-$CTI_TEX_ROOT/Lora_fine_tuning}"
+mkdir -p "$WORK_DIR/data"
+cp "$DATA_DIR/reports.json" "$WORK_DIR/data/reports.json"
 python "$CTI_TEX_ROOT/KG_Construction/database_basic_information_extraction.py"
 ```
 
-该脚本会更新 `$WORK_DIR/reports.json`。确认结果后，可备份并复制回数据库目录：
+该脚本会更新 `$WORK_DIR/data/reports.json`。确认结果后，可备份并复制回数据库目录：
 
 ```bash
 cp "$DATA_DIR/reports.json" "$DATA_DIR/reports.before-extraction.json"
-cp "$WORK_DIR/reports.json" "$DATA_DIR/reports.json"
+cp "$WORK_DIR/data/reports.json" "$DATA_DIR/reports.json"
 ```
 
 图谱脚本从 `Database/reports.json` 读取；设置 `CTI_TEX_DATA_DIR` 后读取指定目录：
@@ -180,7 +179,7 @@ python KG_Construction/generate_neo4j_import_csv.py
 ## 8. 常见问题
 
 - **模型返回 401/403：**确认账号已获得模型访问权，并执行 `hf auth whoami` 检查当前登录账号。
-- **找不到训练 JSON 或适配器：**确认 Notebook 工作目录是 `Lora_fine_tuning/`，并检查 `autodl-tmp/` 下的文件名与 Notebook 常量一致。
+- **找不到训练 JSON 或适配器：**确认 Notebook 工作目录是 `Lora_fine_tuning/`，并检查 `data/` 和 `results/` 下的文件名与 Notebook 常量一致。
 - **爬虫显示 0 篇：**单独运行对应 `Website/` 脚本查看异常；优先检查 ChromeDriver/Selenium Manager、目标站点结构和网络连接。
 - **CUDA 或 `bitsandbytes` 报错：**检查 GPU、驱动、PyTorch CUDA 构建以及量化依赖；CPU 环境无法直接照搬当前 Notebook 的量化训练配置。
 

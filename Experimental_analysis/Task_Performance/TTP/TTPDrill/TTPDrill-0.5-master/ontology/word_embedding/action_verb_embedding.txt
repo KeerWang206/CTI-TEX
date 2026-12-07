@@ -1,3 +1,0 @@
-delete,remove
-execute,run
-use,open,spoo

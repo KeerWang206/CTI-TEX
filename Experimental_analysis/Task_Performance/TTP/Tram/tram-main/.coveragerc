@@ -1,4 +1,0 @@
-[run]
-omit =
-    src/tram/settings.py
-    src/tram/migrations/*
