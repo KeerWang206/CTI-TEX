@@ -84,7 +84,7 @@ def process_json_file(data_file):
 
 if __name__ == "__main__":
     try:
-        data_file = "all_data.json"
+        data_file = "mitre_attack_data.json"
 
         # 处理 JSON 文件
         process_json_file(data_file)

@@ -82,8 +82,8 @@ def extract_malware_objects(report_text):
 def process_reports():
     # 文件路径配置
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    input_path = os.path.normpath(os.path.join(script_dir, "..", "Topic", "all_data.json"))
-    output_path = os.path.join(script_dir, "all_data.json")
+    input_path = os.path.normpath(os.path.join(script_dir, "..", "Topic", "topic_data.json"))
+    output_path = os.path.join(script_dir, "object_data.json")
 
     try:
         # 读取输入文件

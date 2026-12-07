@@ -13,7 +13,7 @@ def merge_json_files(input_dir, output_file):
         path = os.path.join(input_dir, filename)
         if os.path.isdir(path):
             for filename2 in os.listdir(path):
-                if filename2 == "all_data.json":
+                if filename2 in {"tram_data.json", "mitre_attack_data.json"}:
                     file_path = os.path.join(path, filename2)
 
                     with open(file_path, "r", encoding="utf-8") as file:

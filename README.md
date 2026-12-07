@@ -78,7 +78,7 @@ python web_crawler.py
 
 ### 5.1 从采集报告生成 Topic、Object 和 ER 数据
 
-这三类数据有依赖顺序：`reports.json` → Topic `all_data.json` → Object `all_data.json` → ER `all_data_5000.json`。先在当前 shell 设置 `MISTRAL_API_KEY`；脚本会调用外部 Mistral API，可能产生费用。
+这三类数据有依赖顺序：`reports.json` → Topic `topic_data.json` → Object `object_data.json` → ER `er_data_5000.json`。先在当前 shell 设置 `MISTRAL_API_KEY`；脚本会调用外部 Mistral API，可能产生费用。
 
 ```bash
 conda activate cti-tex
@@ -125,9 +125,9 @@ python Merge_Data_and_Convert_Format.py
 python Split_Data.py
 ```
 
-MITRE 的 `Extract_Technique.py` 当前只读取 `enterprise-attack.json` 并生成 `enterprise_technique.json`；若要重新生成 Mobile 和 ICS 数据，需分别把该脚本中的输入文件与输出文件改为对应的 `mobile-attack.json` / `mobile_technique.json` 和 `ics-attack.json` / `ics_technique.json` 后运行。`Data_MITRE_ATT&CK/Data_Augmentation_Trans_RewriteLLM.py` 可在合并后、总合并前运行，用回译和 Mistral 重写描述；它会原地改写该目录的 `all_data.json`，按需使用。
+MITRE 的 `Extract_Technique.py` 当前只读取 `enterprise-attack.json` 并生成 `enterprise_technique.json`；若要重新生成 Mobile 和 ICS 数据，需分别把该脚本中的输入文件与输出文件改为对应的 `mobile-attack.json` / `mobile_technique.json` 和 `ics-attack.json` / `ics_technique.json` 后运行。`Data_MITRE_ATT&CK/Data_Augmentation_Trans_RewriteLLM.py` 可在合并后、总合并前运行，用回译和 Mistral 重写描述；它会原地改写该目录的 `mitre_attack_data.json`，按需使用。
 
-最终生成 `Dataset_Generation/TTP/ttp_data_train.json` 和 `ttp_data_eval.json`。各目录的合并脚本会读取目录内所有 `.json`，包括上一次生成的 `all_data.json`；再次运行前应先备份并将旧 `all_data.json` 移出相应源目录，以免重复合并。重新生成会改写现有 JSON，请先备份。拆分脚本使用相对路径，必须从对应目录运行，且未固定随机种子。
+最终生成 `Dataset_Generation/TTP/ttp_data_train.json` 和 `ttp_data_eval.json`。各目录的合并脚本会读取目录内所有 `.json`，包括上一次生成的 `tram_data.json` 或 `mitre_attack_data.json`；再次运行前应先备份并将旧的合并结果移出相应源目录，以免重复合并。重新生成会改写现有 JSON，请先备份。拆分脚本使用相对路径，必须从对应目录运行，且未固定随机种子。
 
 ## 6. LoRA 微调与评估
 

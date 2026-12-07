@@ -16,7 +16,7 @@ def split_json_file_randomly(input_file, output_file1, output_file2, split_ratio
     all_data = data[:split_index]
     eval_data = data[split_index:]
 
-    # 写入 all_data.json
+    # 写入拆分后的数据
     with open(output_file1, 'w', encoding='utf-8') as file:
         json.dump(all_data, file, ensure_ascii=False, indent=4)
 
@@ -25,4 +25,4 @@ def split_json_file_randomly(input_file, output_file1, output_file2, split_ratio
         json.dump(eval_data, file, ensure_ascii=False, indent=4)
 
 # 使用示例
-split_json_file_randomly('all_data.json', 'topic_data_train.json', 'topic_data_eval.json')
+split_json_file_randomly('topic_data.json', 'topic_data_train.json', 'topic_data_eval.json')

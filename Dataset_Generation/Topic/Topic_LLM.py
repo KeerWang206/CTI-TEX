@@ -91,7 +91,7 @@ if __name__ == "__main__":
             os.environ.get("CTI_TEX_DATA_DIR", os.path.join(script_dir, "..", "..", "Database")),
             "reports.json",
         )
-        output_file_path = os.path.join(script_dir, "all_data.json")
+        output_file_path = os.path.join(script_dir, "topic_data.json")
 
         with open(report_file_path, 'r', encoding='utf-8') as file:
             reports = json.load(file)

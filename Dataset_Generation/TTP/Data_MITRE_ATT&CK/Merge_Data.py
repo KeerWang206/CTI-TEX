@@ -34,7 +34,7 @@ if __name__ == "__main__":
     input_directory = script_dir
 
     # 输出文件路径
-    output_file_path = os.path.join(script_dir, "all_data.json")
+    output_file_path = os.path.join(script_dir, "mitre_attack_data.json")
 
     # 合并 JSON 文件
     merge_json_files(input_directory, output_file_path)

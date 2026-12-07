@@ -399,8 +399,8 @@ def convert_format(data):
 
 if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    input_path = os.path.normpath(os.path.join(script_dir, "..", "Object", "all_data.json"))
-    output_path = os.path.join(script_dir, "all_data_5000.json")
+    input_path = os.path.normpath(os.path.join(script_dir, "..", "Object", "object_data.json"))
+    output_path = os.path.join(script_dir, "er_data_5000.json")
 
     try:
         # 读取输入文件
