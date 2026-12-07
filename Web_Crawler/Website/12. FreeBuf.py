@@ -90,7 +90,7 @@ def get_page_content_1(url):
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
 
-    service = Service(executable_path='D:\\keer-D\\chromedriver-win64\\chromedriver.exe')  # 替换为你的 ChromeDriver 路径
+    service = Service(executable_path=os.environ["CHROMEDRIVER_PATH"]) if os.environ.get("CHROMEDRIVER_PATH") else Service()
     driver = webdriver.Chrome(service=service, options=chrome_options)
     driver.get(url)
     time.sleep(10)  # 等待页面加载完成

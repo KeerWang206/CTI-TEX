@@ -12,6 +12,7 @@ Lora_fine_tuning/autodl-tmp/
 **/checkpoint-*/
 **/logs/
 **/events.out.tfevents.*
+KG_Construction/output/
 
 # Local demo videos
 Video/

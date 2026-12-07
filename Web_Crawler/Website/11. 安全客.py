@@ -101,7 +101,7 @@ def get_page_content_1(url: str) -> str:
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
 
-    service = Service(executable_path="D:\\keer-D\\chromedriver-win64\\chromedriver.exe")
+    service = Service(executable_path=os.environ["CHROMEDRIVER_PATH"]) if os.environ.get("CHROMEDRIVER_PATH") else Service()
     driver = webdriver.Chrome(service=service, options=chrome_options)
 
     try:

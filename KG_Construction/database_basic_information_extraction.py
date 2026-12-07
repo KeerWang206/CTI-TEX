@@ -1,4 +1,6 @@
 import json
+import os
+from pathlib import Path
 import traceback
 import re
 import torch
@@ -450,15 +452,16 @@ def process(core_object, entities_and_relationships, ttp):
 
 if __name__ == "__main__":
     try:
-        json_file_path = "autodl-tmp/reports.json"
+        default_work_dir = Path(__file__).resolve().parents[1] / "Lora_fine_tuning" / "autodl-tmp"
+        work_dir = Path(os.environ.get("CTI_TEX_WORK_DIR", default_work_dir)).expanduser().resolve()
+        json_file_path = work_dir / "reports.json"
 
-        # 模型路径
-        # base_model_path = "autodl-tmp/llama_2_7b_hf"
-        base_model_path = "meta-llama/Llama-2-7b-hf"
-        topic_model_path = "autodl-tmp/train_result_topic/lora_llama2_final"
-        object_model_path = "autodl-tmp/train_result_object/lora_llama2_final"
-        er_model_path = "autodl-tmp/train_result_er_1800/lora_llama2_final"
-        ttp_model_path = "autodl-tmp/train_result_ttp/lora_llama2_final"
+        # Paths match the 5000-sample ER training flow in the README.
+        base_model_path = os.environ.get("CTI_TEX_BASE_MODEL", str(work_dir / "llama_2_7b_hf"))
+        topic_model_path = str(work_dir / "train_result_topic" / "lora_llama2_final")
+        object_model_path = str(work_dir / "train_result_object" / "lora_llama2_final")
+        er_model_path = str(work_dir / "train_result_er_5000" / "lora_llama2_final")
+        ttp_model_path = str(work_dir / "train_result_ttp" / "lora_llama2_final")
 
         # 加载模型
         print("加载模型中...")

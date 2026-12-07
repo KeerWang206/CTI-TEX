@@ -1,6 +1,7 @@
 import json
 import csv
 import os
+import re
 
 # 当前脚本路径
 script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +15,7 @@ json_file_path = os.path.join(
 # 输出目录路径
 output_dir = os.environ.get(
     "CTI_TEX_CSV_DIR",
-    os.path.join(script_dir, "neo4j", "neo4j-community-2025.03.0", "import"),
+    os.path.join(script_dir, "output", "neo4j_import"),
 )
 
 # 如果输出目录不存在，创建它
@@ -34,7 +35,9 @@ entity_lookup = {}
 for item in data:
     if "entities_and_relationships_new" in item:
         for entity_info in item["entities_and_relationships_new"]["entities"]:
-            entity_type = entity_info["type"].replace(" ", "_")
+            entity_type = re.sub(r"[^A-Za-z0-9_]+", "_", entity_info["type"]).strip("_")
+            if not entity_type:
+                continue
             entity_name = entity_info["entity"]
 
             if entity_type not in entity_categories:

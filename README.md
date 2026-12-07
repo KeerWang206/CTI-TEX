@@ -1,6 +1,6 @@
-# **CTI-TEX**：基于 LLM参数高效微调的威胁情报智能抽取与分析系统
+# **CTI-TEX**：基于 LLM 参数高效微调的威胁情报智能抽取与分析系统
 
-本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行；仓库路径以 `/home/keer_unix/code/CTI-TEX` 为例。需要 NVIDIA GPU 的步骤已单独注明。
+本仓库包含安全报告爬取、四类任务数据集生成、Llama 2 LoRA 微调与评估、报告信息抽取和 Neo4j 导入 CSV 生成。以下命令默认在 Linux、Bash 中运行。先克隆仓库并在同一终端设置 `CTI_TEX_ROOT`；需要 NVIDIA GPU 的步骤已单独注明。
 
 ## 1. 项目结构与流程
 
@@ -22,16 +22,18 @@ export CTI_TEX_DATA_DIR=/path/to/cti-tex-data
 mkdir -p "$CTI_TEX_DATA_DIR"
 ```
 
-生成图谱 CSV 时还可设置 `CTI_TEX_CSV_DIR` 覆盖默认的 Neo4j `import/` 目录。两个变量均只影响当前 shell 及其启动的进程。
+生成图谱 CSV 时默认输出到 `KG_Construction/output/neo4j_import/`，可设置 `CTI_TEX_CSV_DIR` 改为其他目录。环境变量只影响当前 shell 及其启动的进程。
 
 ## 2. 创建环境
 
-先安装 Conda。训练和模型推理需要可用的 NVIDIA 驱动、CUDA 环境与足够的显存、内存和磁盘空间；实际资源需求随量化配置和批量大小变化。`requirements.txt` 汇总本仓库主流程使用的 Python 包，其中训练库固定为与现有 API 相近的一组版本。先按本机 CUDA 环境安装 PyTorch，再安装其余依赖；以下以 CUDA 12.1 为例：
+先安装 Conda。已有仓库时，跳过下面的 `git clone` 和 `cd CTI-TEX`，在仓库根目录执行 `export CTI_TEX_ROOT="$PWD"`。下文命令使用同一终端。训练和模型推理需要可用的 NVIDIA 驱动、CUDA 环境与足够的显存、内存和磁盘空间；实际资源需求随量化配置和批量大小变化。`requirements.txt` 汇总本仓库主流程使用的 Python 包，其中训练库固定为与现有 API 相近的一组版本。先按本机 CUDA 环境安装 PyTorch，再安装其余依赖；以下以 CUDA 12.1 为例：
 
 ```bash
 conda create -n cti-tex python=3.11 -y
 conda activate cti-tex
-cd /home/keer_unix/code/CTI-TEX
+git clone https://github.com/KeerWang206/CTI-TEX.git
+cd CTI-TEX
+export CTI_TEX_ROOT="$PWD"
 python -m pip install --upgrade pip
 python -m pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r requirements.txt
@@ -50,7 +52,7 @@ python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
 conda activate cti-tex
 hf auth login
 hf auth whoami
-cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
+cd "$CTI_TEX_ROOT"/Lora_fine_tuning
 hf download meta-llama/Llama-2-7b-hf \
   --local-dir autodl-tmp/llama_2_7b_hf \
   --exclude "*.bin"
@@ -58,19 +60,19 @@ hf download meta-llama/Llama-2-7b-hf \
 
 此命令下载 `safetensors` 权重并排除旧的 `.bin` 权重。下载后检查 `autodl-tmp/llama_2_7b_hf/` 中是否有模型配置、分词器文件和全部权重分片。CLI 用法见 [Hugging Face 官方文档](https://huggingface.co/docs/huggingface_hub/guides/cli)。该目录已被 `.gitignore` 排除。
 
-**路径注意：**微调 Notebook 的 TTP、Topic、Object 单元当前使用 `meta-llama/Llama-2-7b-hf`，ER 单元使用本地 `autodl-tmp/llama_2_7b_hf`。若希望四个任务都使用本地模型，请在对应单元把 `model_name` 改为 `autodl-tmp/llama_2_7b_hf`；评估和信息抽取脚本里的 `BASE_MODEL` / `base_model_path` 也应指向同一基础模型。
+训练、评估 Notebook 和信息抽取脚本默认使用下载到 `autodl-tmp/llama_2_7b_hf` 的本地基础模型。信息抽取脚本可通过 `CTI_TEX_BASE_MODEL` 指向其他模型路径或 Hugging Face 模型 ID。
 
 ## 4. 运行爬虫
 
-部分站点脚本使用 Selenium 和 Chrome，需先安装 Chrome/Chromium 与匹配的 ChromeDriver。多个脚本的 `Service(executable_path=...)` 目前写死为 Windows 路径 `D:\\keer-D\\chromedriver-win64\\chromedriver.exe`；在 Linux 上运行前，须把这些脚本中的路径改为本机 ChromeDriver 路径。某些中文站点脚本还读取 `MISTRAL_API_KEY` 环境变量；需要翻译功能时，可在当前 shell 中交互输入：`read -rsp 'Mistral API key: ' MISTRAL_API_KEY; echo; export MISTRAL_API_KEY`。
+部分站点脚本使用 Selenium 和 Chrome，需先安装 Chrome/Chromium。Selenium 默认通过 Selenium Manager 查找或获取匹配的驱动；也可以设置 `CHROMEDRIVER_PATH` 为本机驱动路径。某些中文站点脚本还读取 `MISTRAL_API_KEY` 环境变量；需要翻译功能时，可在当前 shell 中交互输入：`read -rsp 'Mistral API key: ' MISTRAL_API_KEY; echo; export MISTRAL_API_KEY`。
 
 ```bash
 conda activate cti-tex
-cd /home/keer_unix/code/CTI-TEX/Web_Crawler
+cd "$CTI_TEX_ROOT"/Web_Crawler
 python web_crawler.py
 ```
 
-入口会**并发运行 `Website/` 下全部 `.py` 文件**。报告和 URL 哈希记录默认位于 `../Database/reports.json`、`../Database/reports_urls_hash.json`；设置 `CTI_TEX_DATA_DIR` 后改用指定目录。请先备份这两个文件再重跑采集。当前入口只从子进程标准输出提取“新报告数量”，没有汇报子进程退出码或标准错误；显示 `0` 不足以证明该站点运行成功。调试单个站点时可在此目录执行，例如 `python 'Website/2. trendmicro.py'`，查看完整错误信息。
+入口会**顺序运行 `Website/` 下全部 `.py` 文件**，避免多个进程同时覆盖共用的报告 JSON。报告和 URL 哈希记录默认位于 `../Database/reports.json`、`../Database/reports_urls_hash.json`；设置 `CTI_TEX_DATA_DIR` 后改用指定目录。请先备份这两个文件再重跑采集。入口会报告失败脚本及退出码，并以非零状态退出；若站点未输出报告数量，会显示“未知”。只运行一个站点可执行 `python web_crawler.py --site "2. trendmicro.py"`。
 
 ## 5. 生成数据集
 
@@ -81,7 +83,7 @@ python web_crawler.py
 ```bash
 conda activate cti-tex
 read -rsp 'Mistral API key: ' MISTRAL_API_KEY; echo; export MISTRAL_API_KEY
-cd /home/keer_unix/code/CTI-TEX/Dataset_Generation/Topic
+cd "$CTI_TEX_ROOT"/Dataset_Generation/Topic
 python Topic_LLM.py
 python Split_Data.py
 
@@ -107,7 +109,7 @@ python Split_Data.py
 TTP 数据来自仓库中的 TRAM 和 MITRE ATT&CK 原始 JSON。先提取 TRAM 的四组数据，再从 MITRE ATT&CK 提取技术描述，合并成训练格式，最后拆分：
 
 ```bash
-cd /home/keer_unix/code/CTI-TEX/Dataset_Generation/TTP/Data_TRAM
+cd "$CTI_TEX_ROOT"/Dataset_Generation/TTP/Data_TRAM
 python Extract_Data_single.py
 python Extract_Data_multi.py
 python Extract_Data_attack.py
@@ -132,7 +134,7 @@ MITRE 的 `Extract_Technique.py` 当前只读取 `enterprise-attack.json` 并生
 三个 Notebook 都以 `Lora_fine_tuning/` 为工作目录，且从 `autodl-tmp/` 读取数据。先把训练和评估 JSON 放到该目录：
 
 ```bash
-cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
+cd "$CTI_TEX_ROOT"/Lora_fine_tuning
 mkdir -p autodl-tmp
 cp ../Dataset_Generation/TTP/ttp_data_{train,eval}.json autodl-tmp/
 cp ../Dataset_Generation/Topic/topic_data_{train,eval}.json autodl-tmp/
@@ -143,60 +145,43 @@ jupyter notebook
 
 在 Jupyter 中选择 `Python (CTI-TEX)` 内核，打开 `lora_fine-tuning.ipynb`，按需运行 TTP、Topic、Object、ER 单元。训练输出默认写到 `autodl-tmp/train_result_<任务>/`，最终适配器在其中的 `lora_llama2_final/`。Notebook 当前 ER 单元使用 **5000 样本版本**。
 
-**运行前需修改四个训练单元的 `formatting_prompts_func`：**当前函数按单条样本处理并返回字符串，而固定的 `trl==0.8.6` 在 `Dataset.map(batched=True)` 中传入一批样本，要求返回字符串列表。四个单元均可用下面的函数替换原函数；`SFTTrainer` 会自行分词并按默认的 512 token 上限截断：
+四个训练单元的 `formatting_prompts_func` 已按 `trl==0.8.6` 的批处理接口返回字符串列表；`SFTTrainer` 会自行分词并按默认的 512 token 上限截断。
 
-```python
-def formatting_prompts_func(batch):
-    texts = []
-    for instruction, input_text, response in zip(
-        batch["instruction"], batch["input"], batch["output"]
-    ):
-        prompt = (
-            "Below is an instruction that describes a task, paired with an input "
-            "that provides further context. Write a response that appropriately "
-            "completes the request.\n\n"
-            f"### Instruction:\n{instruction}\n\n"
-        )
-        if input_text.strip():
-            prompt += f"### Input:\n{input_text}\n\n"
-        texts.append(prompt + f"### Response:\n{response}\n")
-    return texts
-```
-
-随后运行 `epochs_evaluation.ipynb` 查看各轮 checkpoint，再运行 `final_model_evaluation.ipynb` 评估最终适配器。**两份评估 Notebook 的 ER 单元当前并不一致**：前者默认读取 `er_data_1800_eval.json` 和 `train_result_er_1800`，后者读取 `train_result_er_5000`。若按上面的 5000 版本训练，请先将 `epochs_evaluation.ipynb` 的 ER 数据和模型路径统一改为 5000 版本。其他任务的评估数据也需要与训练任务对应。
+随后运行 `epochs_evaluation.ipynb` 查看各轮 checkpoint，再运行 `final_model_evaluation.ipynb` 评估最终适配器。两份评估 Notebook 的 ER 单元均默认读取 5000 样本版本。其他任务的评估数据也需要与训练任务对应。
 
 ## 7. 抽取报告信息与构建图谱数据
 
-`database_basic_information_extraction.py` 默认从**当前工作目录**读取 `autodl-tmp/reports.json` 和四个适配器。因此先在 `Lora_fine_tuning/` 下复制报告，再从该目录调用脚本；检查脚本顶部主程序里的模型路径，尤其是默认仍指向 `train_result_er_1800` 的 ER 路径，应与实际训练结果统一。
+`database_basic_information_extraction.py` 默认从仓库的 `Lora_fine_tuning/autodl-tmp/` 读取报告、基础模型和四个适配器；ER 适配器默认使用 `train_result_er_5000`。若工作目录在仓库外，可设置 `CTI_TEX_WORK_DIR` 为包含这些文件的绝对路径。先复制报告，再运行脚本：
 
 ```bash
-cd /home/keer_unix/code/CTI-TEX/Lora_fine_tuning
-DATA_DIR="${CTI_TEX_DATA_DIR:-../Database}"
-cp "$DATA_DIR/reports.json" autodl-tmp/reports.json
-python ../KG_Construction/database_basic_information_extraction.py
+DATA_DIR="${CTI_TEX_DATA_DIR:-$CTI_TEX_ROOT/Database}"
+WORK_DIR="${CTI_TEX_WORK_DIR:-$CTI_TEX_ROOT/Lora_fine_tuning/autodl-tmp}"
+mkdir -p "$WORK_DIR"
+cp "$DATA_DIR/reports.json" "$WORK_DIR/reports.json"
+python "$CTI_TEX_ROOT/KG_Construction/database_basic_information_extraction.py"
 ```
 
-该脚本会更新 `autodl-tmp/reports.json`。确认结果后，可备份并复制回数据库目录：
+该脚本会更新 `$WORK_DIR/reports.json`。确认结果后，可备份并复制回数据库目录：
 
 ```bash
 cp "$DATA_DIR/reports.json" "$DATA_DIR/reports.before-extraction.json"
-cp autodl-tmp/reports.json "$DATA_DIR/reports.json"
+cp "$WORK_DIR/reports.json" "$DATA_DIR/reports.json"
 ```
 
 图谱脚本从 `Database/reports.json` 读取；设置 `CTI_TEX_DATA_DIR` 后读取指定目录：
 
 ```bash
-cd /home/keer_unix/code/CTI-TEX
+cd "$CTI_TEX_ROOT"
 python KG_Construction/generate_neo4j_import_csv.py
 ```
 
-最后一条命令默认把实体和关系列表写到 `KG_Construction/neo4j/neo4j-community-2025.03.0/import/`。如需写到其他位置，可先执行 `export CTI_TEX_CSV_DIR=/path/to/neo4j-import`。仓库内附带的 Neo4j 目录包含 Windows 启动脚本；Linux 用户需另行安装 Neo4j，再根据生成的 CSV 表头、节点类型和关系类型编写导入命令。生成 CSV 并不等于已经创建或启动图数据库。
+最后一条命令默认把实体和关系列表写到已被 Git 忽略的 `KG_Construction/output/neo4j_import/`，不会覆盖仓库中已有的示例 CSV。如需直接写入本机 Neo4j 的导入目录，可先执行 `export CTI_TEX_CSV_DIR=/path/to/neo4j-import`。仓库内附带的 Neo4j 目录包含 Windows 启动脚本；Linux 用户需另行安装 Neo4j，再根据生成的 CSV 表头、节点类型和关系类型编写导入命令。生成 CSV 并不等于已经创建或启动图数据库。
 
 ## 8. 常见问题
 
 - **模型返回 401/403：**确认账号已获得模型访问权，并执行 `hf auth whoami` 检查当前登录账号。
 - **找不到训练 JSON 或适配器：**确认 Notebook 工作目录是 `Lora_fine_tuning/`，并检查 `autodl-tmp/` 下的文件名与 Notebook 常量一致。
-- **爬虫显示 0 篇：**单独运行对应 `Website/` 脚本查看异常；优先检查 ChromeDriver 路径、目标站点结构和网络连接。
+- **爬虫显示 0 篇：**单独运行对应 `Website/` 脚本查看异常；优先检查 ChromeDriver/Selenium Manager、目标站点结构和网络连接。
 - **CUDA 或 `bitsandbytes` 报错：**检查 GPU、驱动、PyTorch CUDA 构建以及量化依赖；CPU 环境无法直接照搬当前 Notebook 的量化训练配置。
 
 ## 凭证提示
