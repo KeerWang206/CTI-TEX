@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -57,4 +58,4 @@ def plot_combined_f1_curves(json_file):
 
 
 # 调用函数生成图像
-plot_combined_f1_curves('all_tasks_f1_scores.json')
+plot_combined_f1_curves(Path(__file__).resolve().parents[1] / 'results/metrics_summary/F1_Score/all_tasks_f1_scores.json')

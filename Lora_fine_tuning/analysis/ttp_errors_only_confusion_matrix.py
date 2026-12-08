@@ -86,7 +86,7 @@ def analyze_ttp_errors_only(data):
 
 
 if __name__ == "__main__":
-    json_path = Path(__file__).resolve().parent.parent / 'all_predictions.json'
+    json_path = Path(__file__).resolve().parents[1] / 'results/ttp/eval/all_predictions.json'
 
     data = load_json_file(json_path)
     if data is None:

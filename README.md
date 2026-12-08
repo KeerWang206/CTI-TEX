@@ -148,6 +148,8 @@ jupyter notebook
 
 随后运行 `epochs_evaluation.ipynb` 查看各轮 checkpoint，再运行 `final_model_evaluation.ipynb` 评估最终适配器。两份评估 Notebook 的 ER 单元均默认读取 5000 样本版本。其他任务的评估数据也需要与训练任务对应。
 
+`Lora_fine_tuning/results/` 中的模型权重、指标和图表仅保存在本地，不纳入 Git。指标绘图与 TTP 混淆矩阵脚本位于 `Lora_fine_tuning/analysis/`，会从本地 `results/` 读取输入。
+
 ## 7. 抽取报告信息与构建图谱数据
 
 `database_basic_information_extraction.py` 默认从仓库的 `Lora_fine_tuning/` 读取基础模型（`base_models/llama-2-7b-hf`）、四个适配器（`results/<任务>/train/final_adapter`）以及 `data/reports.json`；ER 适配器默认使用 `results/er/5000/train/final_adapter`。若工作目录在仓库外，可设置 `CTI_TEX_WORK_DIR` 为包含这些子目录的绝对路径。先复制报告，再运行脚本：

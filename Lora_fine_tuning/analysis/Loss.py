@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from google.protobuf.duration import from_timedelta
@@ -72,9 +73,9 @@ def plot_all_tasks_loss(json_file):
     plt.tight_layout()
     plt.subplots_adjust(hspace=0.35) # 增加上下子图的间距
     plt.subplots_adjust(wspace=0.25) # 增加左右子图的间距
-    plt.savefig('all_tasks_loss_comparison.png', dpi=700, bbox_inches='tight')
+    plt.savefig(Path(__file__).resolve().parents[1] / 'results/metrics_summary/Loss/all_tasks_loss_comparison.png', dpi=700, bbox_inches='tight')
     plt.show()
 
 
 # 调用函数生成中文图像
-plot_all_tasks_loss('all_tasks_loss.json')
+plot_all_tasks_loss(Path(__file__).resolve().parents[1] / 'results/metrics_summary/Loss/all_tasks_loss.json')
